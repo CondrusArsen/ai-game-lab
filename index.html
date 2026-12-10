@@ -1,101 +1,152 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#13131c">
-  <title>AI Game Market · Arseni Atrokhov</title>
-  <meta name="description" content="Pick a game from Arseni Atrokhov’s shelf. Play browser prototypes, explore Roblox projects and browse game design teardowns.">
-  <meta property="og:title" content="AI Game Market · The Game Shelf">
-  <meta property="og:description" content="Pick a game, preview it on the screen, and play. Roblox, HTML5 and game design by Arseni Atrokhov.">
-  <meta property="og:image" content="https://condrusarsen.github.io/ai-game-lab/showreel/overview.jpg">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://condrusarsen.github.io/ai-game-lab/">
-  <link rel="stylesheet" href="shelf/style.css?v=1">
-  <script>
-    const query = new URLSearchParams(location.search);
-    const suffix = location.search + location.hash;
-    if (query.has('list')) location.replace('list/' + suffix);
-    else if (query.has('go') || query.has('film')) location.replace('market.html' + suffix);
-    else if (query.has('focus') || location.hash === '#contact') location.replace('showreel.html' + suffix);
-  </script>
-  <script type="module" src="shelf/app.js?v=1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#120d2b">
+<title>Арсений Атрохов — игры и инструменты с ИИ · Arseni Atrokhov</title>
+<meta name="description" content="Арсений Атрохов: прототипист и разработчик игр с ИИ-агентами, геймдизайнер, AI-разработчик. Играбельные проекты, Roblox, разборы, резюме. Открыт к работе.">
+<meta property="og:title" content="Арсений Атрохов — игры и инструменты с ИИ">
+<meta property="og:description" content="Довожу идею до играбельной сборки за дни: ТЗ и приёмка — мои, код пишут ИИ-агенты. 80+ веб-игр, 3 Roblox-игры, 400+ разборов.">
+<meta property="og:image" content="https://condrusarsen.github.io/ai-game-lab/home/img/glyuk.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://condrusarsen.github.io/ai-game-lab/">
+<script>
+  // старые ссылки на витрину продолжают работать
+  (function () {
+    const q = new URLSearchParams(location.search), s = location.search + location.hash;
+    if (q.has('list')) location.replace('list/' + s);
+    else if (q.has('go') || q.has('film')) location.replace('market.html' + s);
+    else if (q.has('focus')) location.replace('showreel.html' + s);
+    else if (q.has('shelf')) location.replace('shelf.html');
+  })();
+</script>
+<link rel="stylesheet" href="home/home.css?v=1">
 </head>
 <body>
-  <a class="skip" href="#shelf" data-text="skip">Skip to games</a>
-  <header class="mast wrap">
-    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">▤</span> AI GAME MARKET</a>
-    <nav aria-label="Portfolio">
-      <a href="showreel.html" data-link="showreel" data-text="showreel">Showreel</a>
-      <a href="market.html" data-text="market">3D market</a>
-      <a href="showreel.html#contact" data-link="contact" data-text="contact">CV &amp; contact</a>
-      <button id="language" class="language" type="button" aria-label="Switch language">RU</button>
+<a class="skip" href="#work">К проектам</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="./"><span id="nm" class="nm">Арсений Атрохов</span><span data-t="logoSub">игры и инструменты с ИИ</span></a>
+    <nav>
+      <a href="#work" data-t="navWork">Проекты</a>
+      <a href="#how" data-t="navHow">Как я работаю</a>
+      <a href="#games" data-t="navGames">Игры</a>
+      <a href="#cv" data-t="navCv">Резюме</a>
+      <button id="lang" type="button" aria-label="Switch language">EN</button>
     </nav>
-  </header>
-  <main class="wrap">
-    <div class="intro">
-      <div>
-        <p class="byline">ARSENI ATROKHOV <span>·</span> ROBLOX / HTML5</p>
-        <h1 data-text="headline">The Game Shelf</h1>
-        <p class="intro-copy" data-text="intro">Pick a box. See it on the screen. Play the build or read how it works.</p>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="open"><span class="dot"></span><span data-t="open">Открыт к работе · удалённо, Гомель, Минск</span></p>
+      <h1 id="role-title">Довожу идею до играбельной сборки за дни</h1>
+      <p class="pitch" id="role-pitch"></p>
+      <div class="who">
+        <p class="who-label" data-t="who">Кого вы ищете?</p>
+        <div class="roles" id="roles" role="tablist"></div>
       </div>
-      <a class="catalogue" href="list/" data-text="catalogue">Full catalogue ↗</a>
+      <div class="cta">
+        <a class="btn main" id="cv-main" href="cv/Atrokhov_Arseniy_HTML5_AI_Game_Developer_RU.pdf" target="_blank" rel="noopener"><span data-t="cvBtn">Резюме PDF</span> ↓</a>
+        <a class="btn" href="https://t.me/qintin" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn" href="mailto:arsen123593@gmail.com" data-t="mail">Написать</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/arseni-atrokhov/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
+    <div class="hero-card">
+      <img src="home/img/me.jpg" alt="" class="me" width="120" height="120">
+      <ul class="facts">
+        <li><b>80+</b><span data-t="f1">веб-игр и прототипов с ИИ, из них 40+ — сам</span></li>
+        <li><b>3</b><span data-t="f2">Roblox-игры: своя опубликованная, новая в работе, совместная</span></li>
+        <li><b>400+</b><span data-t="f3">разборов игр на своих конвейерах</span></li>
+        <li><b>45 / 10</b><span data-t="f4">веб-игр за 10 дней — конвейер выпуска вдвоём с коллегой</span></li>
+        <li><b>6,5</b><span data-t="f5">лет преподавал программирование, ≈14 000 человеко-занятий</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <div class="room">
-      <section class="shelf-area" id="shelf" aria-label="Project shelf">
-        <div class="shelf-controls">
-          <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-          <label class="search">
-            <span class="sr-only" data-text="search">Find a project</span>
-            <input id="search" type="search" autocomplete="off" placeholder="Find a project">
-          </label>
-        </div>
-        <div class="cabinet">
-          <div class="shelves" id="shelves"></div>
-          <p class="empty" id="empty" hidden data-text="empty">No projects found.</p>
-          <noscript><p class="empty"><a href="list/">Browse the full catalogue</a></p></noscript>
-        </div>
-        <div class="pager">
-          <span id="range" role="status"></span>
-          <div><button id="prev" type="button" aria-label="Previous page">←</button><button id="next" type="button" aria-label="Next page">→</button></div>
-        </div>
-      </section>
+<main>
+  <section class="wrap block" id="work">
+    <div class="block-head">
+      <h2 data-t="workH">Главные проекты</h2>
+      <p class="muted" data-t="workSub">Порядок меняется под выбранную роль. У каждого проекта — что сделал я, что ИИ и как я проверял.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
 
-      <section class="console" id="console" aria-labelledby="selected-title">
-        <div class="console-top"><span class="power" aria-hidden="true"></span><span data-text="screen">PROJECT SCREEN</span><button id="reset" type="button" data-text="showreel">Showreel</button></div>
-        <div class="monitor">
-          <img id="poster" src="showreel/overview.jpg" alt="" width="960" height="540">
-          <video id="clip" controls playsinline muted preload="none" hidden></video>
-          <button id="watch" class="watch" type="button" aria-label="Play preview" data-text="watchReel">▶ 35 seconds</button>
-        </div>
-        <div class="selected" aria-live="polite">
-          <p id="selected-kind" class="selected-kind">Roblox · HTML5</p>
-          <h2 id="selected-title" tabindex="-1">Gameplay showreel</h2>
-          <p id="selected-copy">Six projects in 35 seconds.</p>
-          <div class="actions">
-            <button id="play" class="primary" type="button" hidden data-text="playHere">Play here</button>
-            <a id="open" class="primary" href="showreel.html">Open showreel ↗</a>
-            <a id="extra" class="secondary" href="list/">Full catalogue ↗</a>
-          </div>
-        </div>
-      </section>
+  <section class="band-how" id="how">
+    <div class="wrap block">
+      <div class="block-head">
+        <h2 data-t="howH">Как я работаю с ИИ</h2>
+        <p class="muted" data-t="howSub">Мне можно доверить задачу без готового решения: разберусь, предложу ход и соберу то, чем пользуются.</p>
+      </div>
+      <ol class="steps">
+        <li><b data-t="s1h">Разбор</b><span data-t="s1">Смотрю рынок и конкурентов, нахожу, что цепляет игрока или пользователя.</span></li>
+        <li><b data-t="s2h">ТЗ</b><span data-t="s2">Пишу спецификацию с критериями приёмки: что должно работать и как это проверить.</span></li>
+        <li><b data-t="s3h">Сборка агентами</b><span data-t="s3">Claude Code и Codex пишут код; я веду их по шагам и читаю изменения.</span></li>
+        <li><b data-t="s4h">Проверка</b><span data-t="s4">Играю сборку на телефоне и ПК, гоняю автотесты, ставлю вторую модель на перекрёстную проверку.</span></li>
+        <li><b data-t="s5h">Выпуск и метрики</b><span data-t="s5">Публикую, смотрю цифры и решаю, что менять, — как с Knife: D1 2,4% → новое ядро.</span></li>
+      </ol>
+      <p class="honest" data-t="honest">Честно о коде: основной код пишут ИИ-агенты. Я ставлю задачу, читаю и проверяю результат; ручной Luau — уровень junior, JS/TS читаю и правлю через ИИ.</p>
     </div>
-    <footer>
-      <span>Arseni Atrokhov</span>
-      <a href="https://github.com/CondrusArsen" rel="noopener">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/arseni-atrokhov/" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/k5302964-sketch/portfolio" rel="noopener" data-text="credits">Shelf texture adapted from Kirill Kulinkin’s Cartridge Club ↗</a>
-    </footer>
-  </main>
-  <dialog id="game-dialog" aria-labelledby="game-title">
-    <div class="game-bar">
-      <strong id="game-title"></strong>
-      <a id="game-link" target="_blank" rel="noopener" data-text="newTab">Open in new tab ↗</a>
-      <button id="close-game" type="button" aria-label="Close game">×</button>
+  </section>
+
+  <section class="wrap block" id="games">
+    <div class="block-head">
+      <h2 data-t="gamesH">Браузерные игры: две полки</h2>
+      <p class="muted" data-t="gamesSub">Каждая игра подписана честно. Играются прямо в браузере, многие — на телефоне.</p>
     </div>
-    <div id="game-frame"></div>
-  </dialog>
+    <div class="shelf-row">
+      <h3><span data-t="solo">Сделал сам</span> <small id="n-me"></small></h3>
+      <div class="strip" id="strip-me"></div>
+    </div>
+    <div class="shelf-row">
+      <h3><span data-t="team">Вместе с коллегой</span> <small id="n-team"></small></h3>
+      <div class="strip" id="strip-team"></div>
+    </div>
+    <p class="more"><a href="list/" data-t="allGames">Весь каталог: игры, Roblox, разборы →</a> <a href="market.html" class="muted" data-t="market">3D-рынок (для удовольствия) ↗</a></p>
+  </section>
+
+  <section class="wrap block" id="exp">
+    <div class="block-head"><h2 data-t="expH">Опыт</h2></div>
+    <div class="timeline">
+      <div class="job"><span class="date" data-t="j1d">10.2026 — сейчас</span><div><b data-t="j1t">Собственные игровые проекты</b><p data-t="j1">Roblox и веб-игры с ИИ-агентами: Dice &amp; Dash, свои прототипы и инструменты для разборов.</p></div></div>
+      <div class="job"><span class="date">07.2026 — 10.2026</span><div><b data-t="j2t">Геймдизайнер и ИИ-прототипист · игровая студия, контракт</b><p data-t="j2">Разборы игр и конкурентов, спецификации прототипов, сборки с ИИ-агентами, плейтесты, QA и выпуск; аналитика экономики живой Roblox-игры.</p></div></div>
+      <div class="job"><span class="date">12.2019 — 07.2026</span><div><b data-t="j3t">Преподаватель программирования для детей · Itgenio</b><p data-t="j3">Scratch, Minecraft, Roblox Studio, App Inventor, хакатоны; ≈14 000 человеко-занятий; ИИ-ассистент для подготовки уроков.</p></div></div>
+      <div class="job"><span class="date">08.2020 — 12.2022</span><div><b data-t="j4t">Учитель математики · средняя школа</b><p data-t="j4">Полная ставка; работодатель из онлайн-образования выкупил моё распределение, чтобы я перешёл к ним.</p></div></div>
+      <div class="job"><span class="date">2017 — 2021</span><div><b data-t="j5t">ГГУ им. Ф. Скорины · математика</b><p data-t="j5">Высшее образование.</p></div></div>
+    </div>
+  </section>
+
+  <section class="band-cv" id="cv">
+    <div class="wrap block">
+      <div class="block-head">
+        <h2 data-t="cvH">Резюме под каждую роль</h2>
+        <p class="muted" data-t="cvSub">PDF на одну страницу. Простая версия — для форм с автоматическим отбором.</p>
+      </div>
+      <div class="cv-grid" id="cv-grid"></div>
+      <div class="contacts">
+        <a href="https://t.me/qintin" target="_blank" rel="noopener"><b>Telegram</b>@qintin</a>
+        <a href="mailto:arsen123593@gmail.com"><b>Email</b>arsen123593@gmail.com</a>
+        <a href="tel:+375336290540"><b data-t="phone">Телефон</b>+375 33 629-05-40</a>
+        <a href="https://www.linkedin.com/in/arseni-atrokhov/" target="_blank" rel="noopener"><b>LinkedIn</b>arseni-atrokhov</a>
+        <a href="https://github.com/CondrusArsen" target="_blank" rel="noopener"><b>GitHub</b>CondrusArsen</a>
+      </div>
+      <p class="muted small" data-t="format">Гомель, Беларусь · UTC+3 · удалённо, Гомель или Минск · полный день · самозанятость в Беларуси · английский A2 (письменно с переводчиком)</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 Arseni Atrokhov</span>
+  <span><a href="showreel.html" data-t="reel">Шоурил</a> · <a href="shelf.html" data-t="shelfOld">Игровая полка</a> · <a href="https://condrusarsen.github.io/condrus/" data-t="os">CondrusOS (пасхалка)</a></span>
+</footer>
+
+<script type="module" src="home/home.js?v=1"></script>
 </body>
 </html>

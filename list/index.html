@@ -7,9 +7,7 @@
 <meta name="description" content="Playable browser games, game teardowns and projects by Arseni Atrokhov, AI-assisted game developer.">
 <meta property="og:title" content="AI Game Market · Arseni Atrokhov">
 <meta property="og:image" content="https://condrusarsen.github.io/ai-game-lab/arcade/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
 <style>
   :root { --bg: #05090b; --card: #0b1417; --line: #1d3a33; --text: #e8fff5; --muted: #95b3a8; --green: #35ff9a; --magenta: #ff3dcf; --amber: #ffb92e; --cyan: #2de2ff; }
   @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg: #f4f8f6; --card: #fff; --line: #d3e2dc; --text: #0d1a16; --muted: #4f6a60; --green: #0a9c5a; --magenta: #c4189a; --amber: #a86a00; --cyan: #0a87a6; } }
@@ -52,6 +50,8 @@
   .td em { font-style: normal; font-size: 11.5px; color: var(--amber); font-family: "JetBrains Mono", monospace; }
   footer { max-width: 1180px; margin: 0 auto; padding: 20px 16px 50px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); }
   .hidden { display: none !important; }
+  .by { align-self: flex-start; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--green); color: var(--green); }
+  .by-team { border-color: var(--cyan); color: var(--cyan); }
 </style>
 </head>
 <body>
@@ -59,9 +59,9 @@
   <h1>AI GAME <span>MARKET</span></h1>
   <p class="who">Arseni Atrokhov · AI-assisted game developer · Roblox (Luau) · HTML5</p>
   <p class="lead">I take a game from teardown to a playable, tested build, directing AI coding agents and owning the design and the final quality. Browser games open here, Roblox projects open in Roblox, and local tools include setup instructions. Many browser games support phones. The Vault contains smaller and rougher prototypes.</p>
-  <p class="lead">Most of these games were made from July to October 2026 in a small studio that builds games with AI agents: many I built solo, some together with a teammate. The catalogue includes 69 public game teardowns; individual and collaborative work is identified in the project descriptions.</p>
+  <p class="lead">Most of these games were made from July to October 2026 in a small studio that builds games with AI agents: 45 I built solo, 38 together with a teammate — every card is labelled, and you can filter by it. The catalogue also includes 69 public game teardowns.</p>
   <div class="stats" id="stats"></div>
-  <div class="cta"><a class="main" href="../showreel.html">Watch the showreel ▶</a><a href="../market.html">Walk the 3D market ↗</a><a href="https://www.linkedin.com/in/arseni-atrokhov/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/CondrusArsen" target="_blank" rel="noopener">GitHub ↗</a><a href="https://github.com/CondrusArsen/CondrusArsen/blob/main/cv/Arseni_Atrokhov_Game_Prototyper_EN.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a><a href="https://github.com/CondrusArsen/CondrusArsen/blob/main/cv/Atrokhov_Arseniy_Roblox_RU.pdf" target="_blank" rel="noopener">Резюме (PDF) ↗</a></div>
+  <div class="cta"><a class="main" href="../showreel.html">Watch the showreel ▶</a><a href="../market.html">Walk the 3D market ↗</a><a href="https://www.linkedin.com/in/arseni-atrokhov/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/CondrusArsen" target="_blank" rel="noopener">GitHub ↗</a><a href="../cv/Arseni_Atrokhov_AI_Game_Prototyper_EN.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a><a href="../cv/Atrokhov_Arseniy_Roblox_Developer_RU.pdf" target="_blank" rel="noopener">Резюме (PDF) ↗</a></div>
 </header>
 <div class="bar"><div class="bar-in" id="bar"><input id="q" type="search" placeholder="Search games, teardowns, projects…"></div></div>
 <main id="main"></main>
@@ -75,16 +75,16 @@ document.getElementById('stats').innerHTML = STATS.map(([n, l]) => `<div><b>${n}
 const groups = [
   ...SECTIONS.map(s => ({ key: s, title: s, items: GAMES.filter(g => g.section === s), type: 'game' })),
   ...VAULT_SECTIONS.map(s => ({ key: s, title: s, items: VAULT.filter(g => g.section === s), type: 'vault' })),
-  ...[...new Set(PROJECTS.map(p => p.zone))].map(z => ({ key: z, title: z === 'UI/UX' ? 'UI/UX · client work' : z, items: PROJECTS.filter(p => p.zone === z), type: 'project' })),
+  ...[...new Set(PROJECTS.map(p => p.zone))].map(z => ({ key: z, title: z === 'UI/UX' ? 'UI/UX · small freelance orders' : z, items: PROJECTS.filter(p => p.zone === z), type: 'project' })),
   ...[...new Set(TEARDOWNS.map(t => t.cat))].map(c => ({ key: 'Teardowns · ' + c, title: 'Teardowns · ' + c, items: TEARDOWNS.filter(t => t.cat === c), type: 'td' })),
 ];
-const filters = ['All', 'Games', ...SECTIONS, 'Vault', 'Teardowns', 'Roblox', 'Game design', 'UI/UX', 'Tools'];
+const filters = ['All', 'Solo', 'With a teammate', 'Games', ...SECTIONS, 'Vault', 'Teardowns', 'Roblox', 'Game design', 'UI/UX', 'Tools'];
 const bar = document.getElementById('bar');
 let active = 'All';
 filters.forEach(f => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = f; b.setAttribute('aria-pressed', f === 'All'); b.onclick = () => { active = f; bar.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b)); apply(); }; bar.appendChild(b); });
 function card(g) {
-  return `<article class="item" data-s="${esc((g.title + ' ' + g.blurb + ' ' + (g.tags || []).join(' ')).toLowerCase())}">
-    <img loading="lazy" src="${R(g.cover)}" alt="${esc(g.title)}"><div class="b"><h3>${esc(g.title)}</h3><div class="tags">${esc([g.platforms, ...g.tags].join(' · '))}</div><p>${esc(g.blurb)}</p>
+  return `<article class="item" data-s="${esc((g.title + ' ' + g.blurb + ' ' + (g.tags || []).join(' ')).toLowerCase())}" data-by="${g.by}">
+    <img loading="lazy" src="${R(g.cover)}" alt="${esc(g.title)}"><div class="b"><h3>${esc(g.title)}</h3><span class="by by-${g.by}">${g.by === 'me' ? 'Solo · made by me with AI' : 'With a teammate'}</span><div class="tags">${esc([g.platforms, ...g.tags].join(' · '))}</div><p>${esc(g.blurb)}</p>
     <div class="links"><a class="main" href="${R(g.play)}">▶ Play</a><a href="../?go=${g.id}">See in 3D</a>${g.teardown ? `<a href="${R(g.teardown)}">Teardown</a>` : ''}${g.earlier ? `<a href="${R(g.earlier.url)}">Earlier build</a>` : ''}</div></div></article>`;
 }
 function proj(p) {
@@ -101,7 +101,9 @@ function apply() {
   const s = q.value.trim().toLowerCase();
   document.querySelectorAll('section').forEach(sec => {
     const typeOk = active === 'All' || sec.dataset.key === active || (active === 'Games' && sec.dataset.type === 'game') || (active === 'Vault' && sec.dataset.type === 'vault') || (active === 'Teardowns' && sec.dataset.type === 'td') || sec.dataset.key === 'Teardowns · ' + active;
-    let n = 0; sec.querySelectorAll('[data-s]').forEach(el => { const ok = typeOk && (!s || el.dataset.s.includes(s)); el.classList.toggle('hidden', !ok); n += ok; });
+    const byOk = el => active === 'Solo' ? el.dataset.by === 'me' : active === 'With a teammate' ? el.dataset.by === 'team' : true;
+    const tOk = typeOk || ((active === 'Solo' || active === 'With a teammate') && (sec.dataset.type === 'game' || sec.dataset.type === 'vault'));
+    let n = 0; sec.querySelectorAll('[data-s]').forEach(el => { const ok = tOk && byOk(el) && (!s || el.dataset.s.includes(s)); el.classList.toggle('hidden', !ok); n += ok; });
     sec.classList.toggle('hidden', !n);
   });
 }

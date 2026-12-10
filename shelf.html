@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13131c">
+  <title>AI Game Market · Arseni Atrokhov</title>
+  <meta name="description" content="Pick a game from Arseni Atrokhov’s shelf. Play browser prototypes, explore Roblox projects and browse game design teardowns.">
+  <meta property="og:title" content="AI Game Market · The Game Shelf">
+  <meta property="og:description" content="Pick a game, preview it on the screen, and play. Roblox, HTML5 and game design by Arseni Atrokhov.">
+  <meta property="og:image" content="https://condrusarsen.github.io/ai-game-lab/showreel/overview.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://condrusarsen.github.io/ai-game-lab/">
+  <link rel="stylesheet" href="shelf/style.css?v=1">
+  <script>
+    const query = new URLSearchParams(location.search);
+    const suffix = location.search + location.hash;
+    if (query.has('list')) location.replace('list/' + suffix);
+    else if (query.has('go') || query.has('film')) location.replace('market.html' + suffix);
+    else if (query.has('focus') || location.hash === '#contact') location.replace('showreel.html' + suffix);
+  </script>
+  <script type="module" src="shelf/app.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#shelf" data-text="skip">Skip to games</a>
+  <header class="mast wrap">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">▤</span> AI GAME MARKET</a>
+    <nav aria-label="Portfolio">
+      <a href="showreel.html" data-link="showreel" data-text="showreel">Showreel</a>
+      <a href="market.html" data-text="market">3D market</a>
+      <a href="showreel.html#contact" data-link="contact" data-text="contact">CV &amp; contact</a>
+      <button id="language" class="language" type="button" aria-label="Switch language">RU</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="byline">ARSENI ATROKHOV <span>·</span> ROBLOX / HTML5</p>
+        <h1 data-text="headline">The Game Shelf</h1>
+        <p class="intro-copy" data-text="intro">Pick a box. See it on the screen. Play the build or read how it works.</p>
+      </div>
+      <a class="catalogue" href="list/" data-text="catalogue">Full catalogue ↗</a>
+    </div>
+
+    <div class="room">
+      <section class="shelf-area" id="shelf" aria-label="Project shelf">
+        <div class="shelf-controls">
+          <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+          <label class="search">
+            <span class="sr-only" data-text="search">Find a project</span>
+            <input id="search" type="search" autocomplete="off" placeholder="Find a project">
+          </label>
+        </div>
+        <div class="cabinet">
+          <div class="shelves" id="shelves"></div>
+          <p class="empty" id="empty" hidden data-text="empty">No projects found.</p>
+          <noscript><p class="empty"><a href="list/">Browse the full catalogue</a></p></noscript>
+        </div>
+        <div class="pager">
+          <span id="range" role="status"></span>
+          <div><button id="prev" type="button" aria-label="Previous page">←</button><button id="next" type="button" aria-label="Next page">→</button></div>
+        </div>
+      </section>
+
+      <section class="console" id="console" aria-labelledby="selected-title">
+        <div class="console-top"><span class="power" aria-hidden="true"></span><span data-text="screen">PROJECT SCREEN</span><button id="reset" type="button" data-text="showreel">Showreel</button></div>
+        <div class="monitor">
+          <img id="poster" src="showreel/overview.jpg" alt="" width="960" height="540">
+          <video id="clip" controls playsinline muted preload="none" hidden></video>
+          <button id="watch" class="watch" type="button" aria-label="Play preview" data-text="watchReel">▶ 35 seconds</button>
+        </div>
+        <div class="selected" aria-live="polite">
+          <p id="selected-kind" class="selected-kind">Roblox · HTML5</p>
+          <h2 id="selected-title" tabindex="-1">Gameplay showreel</h2>
+          <p id="selected-copy">Six projects in 35 seconds.</p>
+          <div class="actions">
+            <button id="play" class="primary" type="button" hidden data-text="playHere">Play here</button>
+            <a id="open" class="primary" href="showreel.html">Open showreel ↗</a>
+            <a id="extra" class="secondary" href="list/">Full catalogue ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span>Arseni Atrokhov</span>
+      <a href="https://github.com/CondrusArsen" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/arseni-atrokhov/" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/k5302964-sketch/portfolio" rel="noopener" data-text="credits">Shelf texture adapted from Kirill Kulinkin’s Cartridge Club ↗</a>
+    </footer>
+  </main>
+  <dialog id="game-dialog" aria-labelledby="game-title">
+    <div class="game-bar">
+      <strong id="game-title"></strong>
+      <a id="game-link" target="_blank" rel="noopener" data-text="newTab">Open in new tab ↗</a>
+      <button id="close-game" type="button" aria-label="Close game">×</button>
+    </div>
+    <div id="game-frame"></div>
+  </dialog>
+</body>
+</html>

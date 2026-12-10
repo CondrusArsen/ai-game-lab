@@ -17,7 +17,8 @@ export const GAMES=[
    "Endless"
   ],
   "cover": "arcade/covers/block-express.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "dig-a-monster",
@@ -35,7 +36,8 @@ export const GAMES=[
    "Defence"
   ],
   "cover": "arcade/covers/dig-a-monster.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "twelve-second-heist",
@@ -53,7 +55,8 @@ export const GAMES=[
    "40 levels"
   ],
   "cover": "arcade/covers/twelve-second-heist.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "breaking-storm",
@@ -71,7 +74,8 @@ export const GAMES=[
    "2 players"
   ],
   "cover": "arcade/covers/breaking-storm.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "foggy-woods",
@@ -89,7 +93,8 @@ export const GAMES=[
    "Seasons"
   ],
   "cover": "arcade/covers/foggy-woods.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "nox",
@@ -110,7 +115,8 @@ export const GAMES=[
    "RU / EN"
   ],
   "cover": "arcade/covers/nox.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "block-towers",
@@ -131,7 +137,8 @@ export const GAMES=[
    "RU / EN"
   ],
   "cover": "arcade/covers/block-towers.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "blot-ink-ghost",
@@ -151,7 +158,8 @@ export const GAMES=[
    "Stealth"
   ],
   "cover": "arcade/covers/blot-ink-ghost.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "cube-cutter",
@@ -171,7 +179,8 @@ export const GAMES=[
    "One thumb"
   ],
   "cover": "arcade/covers/cube-cutter.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "sticky-blob",
@@ -189,7 +198,8 @@ export const GAMES=[
    "Physics"
   ],
   "cover": "arcade/covers/sticky-blob.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "late",
@@ -207,7 +217,8 @@ export const GAMES=[
    "RU / EN"
   ],
   "cover": "arcade/covers/late.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "pizza-in-perspective",
@@ -224,14 +235,15 @@ export const GAMES=[
    "Perspective"
   ],
   "cover": "arcade/covers/pizza-in-perspective.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "cut-and-waddle",
   "title": "Cut & Waddle",
   "section": "Puzzle",
   "blurb": "Rope-cutting physics puzzle: get every penguin chick out of the frozen harbour. 60 classic rooms, 30 rescue rooms, a VS race.",
-  "how": "Designed by me, built with AI coding agents (Claude, Codex) from my spec; I playtested and directed every iteration.",
+  "how": "Co-created with a teammate: we designed it together and built it with AI coding agents; I directed, playtested and tuned it.",
   "orient": "land",
   "play": "games/cut-and-waddle/",
   "teardown": null,
@@ -242,7 +254,8 @@ export const GAMES=[
    "90 rooms"
   ],
   "cover": "arcade/covers/cut-and-waddle.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "sugar-siege",
@@ -259,7 +272,8 @@ export const GAMES=[
    "3D runner"
   ],
   "cover": "arcade/covers/sugar-siege.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "digit-dash",
@@ -277,7 +291,8 @@ export const GAMES=[
    "40 levels"
   ],
   "cover": "arcade/covers/digit-dash.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "mishmash-run",
@@ -295,14 +310,15 @@ export const GAMES=[
    "Merge"
   ],
   "cover": "arcade/covers/mishmash-run.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "crater-crew",
   "title": "Crater Crew",
   "section": "Arcade & runners",
   "blurb": "Merge drill-bots, drop the whole crew into a moon crater and build a night colony from what they dig up.",
-  "how": "Designed by me, built with AI coding agents (Claude, Codex) from my spec; I playtested and directed every iteration. Merge board, one-thumb steering through portals and hazards, and a voxel colony meta-map.",
+  "how": "Co-created with a teammate: we designed it together and built it with AI coding agents; I directed, playtested and tuned it. Merge board, one-thumb steering through portals and hazards, and a voxel colony meta-map.",
   "orient": "port",
   "play": "games/crater-crew/",
   "teardown": null,
@@ -313,14 +329,15 @@ export const GAMES=[
    "Dig"
   ],
   "cover": "arcade/covers/crater-crew.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "choco-curl",
   "title": "Choco Curl",
   "section": "Arcade & runners",
   "blurb": "Hold to scrape a chocolate curl, let it roll through wafer walls, then launch it up the layer cake.",
-  "how": "Designed by me, built with AI coding agents (Claude, Codex) from my spec; I playtested and directed every iteration. One-button runner: the curl grows while you hold and becomes the projectile when you let go.",
+  "how": "Co-created with a teammate: we designed it together and built it with AI coding agents; I directed, playtested and tuned it. One-button runner: the curl grows while you hold and becomes the projectile when you let go.",
   "orient": "land",
   "play": "games/choco-curl/",
   "teardown": null,
@@ -331,14 +348,15 @@ export const GAMES=[
    "One thumb"
   ],
   "cover": "arcade/covers/choco-curl.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "serpent-clash",
   "title": "Serpent Clash",
   "section": "Arcade & runners",
   "blurb": "Grow a serpent through safe food and risky body bites, then face the boss when the 80-second hunt ends. Twelve bosses.",
-  "how": "Designed by me, built with AI coding agents (Claude, Codex) from my spec; I playtested and directed every iteration.",
+  "how": "Co-created with a teammate: we designed it together and built it with AI coding agents; I directed, playtested and tuned it.",
   "orient": "port",
   "play": "games/serpent-clash/",
   "teardown": null,
@@ -349,7 +367,8 @@ export const GAMES=[
    "12 bosses"
   ],
   "cover": "arcade/covers/serpent-clash.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "deep-contract",
@@ -367,7 +386,8 @@ export const GAMES=[
    "Tower defence"
   ],
   "cover": "arcade/covers/deep-contract.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "brambleforge",
@@ -385,7 +405,8 @@ export const GAMES=[
    "Auto-battler"
   ],
   "cover": "arcade/covers/brambleforge.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "nederus",
@@ -403,7 +424,8 @@ export const GAMES=[
    "3D"
   ],
   "cover": "arcade/covers/nederus.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "dead-air",
@@ -421,7 +443,8 @@ export const GAMES=[
    "Platformer"
   ],
   "cover": "arcade/covers/dead-air.jpg",
-  "platforms": "Desktop"
+  "platforms": "Desktop",
+  "by": "me"
  },
  {
   "id": "hot-glass",
@@ -439,7 +462,8 @@ export const GAMES=[
    "WebGL2"
   ],
   "cover": "arcade/covers/hot-glass.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "silk-until-dawn",
@@ -456,7 +480,8 @@ export const GAMES=[
    "Physics"
   ],
   "cover": "arcade/covers/silk-until-dawn.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "lab",
@@ -473,56 +498,57 @@ export const GAMES=[
    "Tech demo"
   ],
   "cover": "arcade/covers/lab.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  }
 ];
 export const PROJECTS=[
-{
+ {
   "id": "soap-cutting",
   "zone": "Roblox",
   "title": "SoapCutting / +1 Knife Size Every Cut",
   "blurb": "My own published Roblox pet project: knife throw, soap mining, foam-wave escape and raft progression. A new cutting and onboarding redesign is in progress.",
   "how": "Initiated and built with AI coding tools. My work: game loop, progression, UI, implementation direction, scripts and playtesting. The published build and the new redesign are separate stages.",
   "links": [
-    [
-      "Play on Roblox",
-      "https://www.roblox.com/games/102709455340707"
-    ],
-    [
-      "Development case",
-      "https://github.com/CondrusArsen/CondrusArsen/tree/main/projects/soap-cutting"
-    ]
+   [
+    "Play on Roblox",
+    "https://www.roblox.com/games/102709455340707"
+   ],
+   [
+    "Development case",
+    "https://github.com/CondrusArsen/CondrusArsen/tree/main/projects/soap-cutting"
+   ]
   ],
   "gallery": []
-},
-{
+ },
+ {
   "id": "zombie-lake",
   "zone": "Roblox",
   "title": "Fish & Survive: Zombie Lake",
   "blurb": "Ongoing collaborative Roblox survival game: fishing by day, zombie defence at night, classes and progression; separate lobby and match places.",
-  "how": "I worked across client/server scripts with AI tools, redesigned UI, populated the map, directed model creation and refined mechanics developed with my collaborator. Project systems include reserved servers, retrying teleports and shared persistence. Source remains private.",
+  "how": "Co-developed with a partner from scratch with AI coding agents: ideas came from my partner; I turned them into hypotheses and prototypes, built them with AI, redesigned the UI, fixed bugs, set up monetization and controlled every mechanic. Source remains private.",
   "links": [
-    [
-      "View on Roblox",
-      "https://www.roblox.com/games/134519178428493"
-    ]
+   [
+    "View on Roblox",
+    "https://www.roblox.com/games/134519178428493"
+   ]
   ],
   "gallery": []
-},
-{
+ },
+ {
   "id": "ai-agent-demo",
   "zone": "Tools",
   "title": "AI Agent Demo",
   "blurb": "Locally run Telegram agent demo: catalogue validation, tool calling, knowledge-base search and order capture.",
   "how": "AI-assisted development under my direction. Uses a demo CSV catalogue and JSON CRM; instructions and mocked logic tests are in the repository. Runs on my computer while the process is active.",
   "links": [
-    [
-      "Code and setup",
-      "https://github.com/CondrusArsen/ai-agent-demo"
-    ]
+   [
+    "Code and setup",
+    "https://github.com/CondrusArsen/ai-agent-demo"
+   ]
   ],
   "gallery": []
-},
+ },
  {
   "id": "arcane",
   "zone": "Roblox",
@@ -702,7 +728,7 @@ export const PROJECTS=[
   "id": "blackjack",
   "zone": "UI/UX",
   "title": "Blackjack Mobile Game UI",
-  "blurb": "Paid client project: full Figma screen flow for a casino-style mobile mini-game, from menu to coin shop.",
+  "blurb": "Small freelance order: full Figma screen flow for a casino-style mobile mini-game, from menu to coin shop.",
   "how": "Designed by hand in Figma.",
   "img": "blackjack",
   "orient": "port",
@@ -739,7 +765,7 @@ export const PROJECTS=[
   "id": "amongus",
   "zone": "UI/UX",
   "title": "Among Us Story Quiz UI",
-  "blurb": "Paid client project: mobile fan-quiz UI with level progression, lives, feedback screens and a shop.",
+  "blurb": "Small freelance order: mobile fan-quiz UI with level progression, lives, feedback screens and a shop.",
   "how": "Designed by hand in Figma.",
   "img": "amongus",
   "orient": "port",
@@ -794,12 +820,7 @@ export const PROJECTS=[
   "blurb": "Personal film and series catalog: search, genre filters, sorting, details pages and a saved light/dark theme. Vanilla JS.",
   "how": "Learning project, polished with AI.",
   "img": "movies",
-  "links": [
-   [
-    "Code on GitHub",
-    "https://github.com/CondrusArsen/film-catalog-frontend"
-   ]
-  ],
+  "links": [],
   "gallery": [
    {
     "src": "arcade/proj/g/movies/00.jpg",
@@ -828,7 +849,7 @@ export const VAULT=[
   "title": "Band Bandit",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "A raccoon burglar raids a sleeping house: pull rubber bands off the pegs in the right order, then squeeze things till they pop.",
-  "how": "Night falls, the house is asleep, and a raccoon in a bandit mask switches on his headlamp. Rubber bands are stretched over brass pegs on every board in the house. Tap a band and it snaps into his sack, but only if nothing lies on top of it: read the crossings, find the band on the roof of the pile and work your way down. Pull the wrong one and it twangs, catches under the band that holds it, and waits for you to put ",
+  "how": "Co-created with a teammate. Night falls, the house is asleep, and a raccoon in a bandit mask switches on his headlamp. Rubber bands are stretched over brass pegs on every board in the house. Tap a band and it snaps into his sack, but only if nothing lies on top of it: read the crossings, find the band on the roof of the pile and work your way down. Pull the wrong one and it twangs, catches under the band that holds it, and waits for you to put",
   "genre": "Untangle puzzle",
   "orient": "land",
   "play": "games/band-bandit/",
@@ -840,14 +861,15 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/band-bandit.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "bubblewreck",
   "title": "Bubblewreck",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Hold to blow a bubble, let go to lift it — link your stack to the chain before the air runs out.",
-  "how": "Helmut the hermit crab lives in an old brass diving helmet, and he has one job: raise the treasure of the sunken liner Marigold. Every hatch is chained shut. Bubbles that touch the chain — or touch a bubble that does — push on its padlock. Bring the lock to zero and the chain snaps: +7 air, and your whole stack floats up into the next chamber.",
+  "how": "Co-created with a teammate. Helmut the hermit crab lives in an old brass diving helmet, and he has one job: raise the treasure of the sunken liner Marigold. Every hatch is chained shut. Bubbles that touch the chain — or touch a bubble that does — push on its padlock. Bring the lock to zero and the chain snaps: +7 air, and your whole stack floats up into the next chamber.",
   "genre": "Puzzle",
   "orient": "land",
   "play": "games/bubblewreck/",
@@ -859,14 +881,15 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/bubblewreck.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "clay-fix",
   "title": "Clay Fix!",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Read the little clay trouble. Roll out the missing fix with your finger.",
-  "how": "A plasticine drawing puzzler. Every picture in the clay town has one small trouble: an astronaut without a helmet, a kitten stuck up a tree, a hoop with no ball. Work out what is missing, roll it out with your finger where it helps, and watch your lumpy clay rope set into the real thing.",
+  "how": "Co-created with a teammate. A plasticine drawing puzzler. Every picture in the clay town has one small trouble: an astronaut without a helmet, a kitten stuck up a tree, a hoop with no ball. Work out what is missing, roll it out with your finger where it helps, and watch your lumpy clay rope set into the real thing.",
   "genre": "Drawing puzzle",
   "orient": "land",
   "play": "games/clay-fix/",
@@ -878,14 +901,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/clay-fix.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "dig-and-bloom",
   "title": "Dig & Bloom",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Dig the soil, wake the sleepy seeds and fill Clover's wheelbarrow.",
-  "how": "A storm flattened Bramble Hollow. Help Clover the hedgehog replant it one barrow at a time.",
+  "how": "Co-created with a teammate. A storm flattened Bramble Hollow. Help Clover the hedgehog replant it one barrow at a time.",
   "genre": "Puzzle",
   "orient": "land",
   "play": "games/dig-and-bloom/",
@@ -897,14 +921,15 @@ export const VAULT=[
    "4 min sessions"
   ],
   "cover": "arcade/covers/dig-and-bloom.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "glub-glub",
   "title": "Glub Glub",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Draw a line, it turns solid: lead the water home so every stranded fish in its jar can swim again.",
-  "how": "Low tide left the cove's fish in empty glass jars. You are Inky, a little squid whose ink sets hard: draw one or two lines and they become real bridges, cradles, shields and falling tools.",
+  "how": "Co-created with a teammate. Low tide left the cove's fish in empty glass jars. You are Inky, a little squid whose ink sets hard: draw one or two lines and they become real bridges, cradles, shields and falling tools.",
   "genre": "Physics puzzle",
   "orient": "land",
   "play": "games/glub-glub/",
@@ -916,14 +941,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/glub-glub.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "houseplant-heist",
   "title": "Houseplant Heist",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Just a houseplant. Until you look away — then its vine grows, hooks around trouble and snatches the prize.",
-  "how": "A sneaky houseplant in a pot grows one long vine through a seaside town, from sunset to sunrise. Stick your own suction hooks anywhere you like, wrap the vine around them and bend your route past lasers, freeze rays, fans, saws, guard dogs and people who look the wrong way at the wrong time — then snatch, rescue or prank.",
+  "how": "Co-created with a teammate. A sneaky houseplant in a pot grows one long vine through a seaside town, from sunset to sunrise. Stick your own suction hooks anywhere you like, wrap the vine around them and bend your route past lasers, freeze rays, fans, saws, guard dogs and people who look the wrong way at the wrong time — then snatch, rescue or prank.",
   "genre": "Route puzzle",
   "orient": "land",
   "play": "games/houseplant-heist/",
@@ -935,7 +961,8 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/houseplant-heist.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "moon-buddies",
@@ -954,7 +981,8 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/moon-buddies.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "moonshot-marshal",
@@ -973,7 +1001,8 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/moonshot-marshal.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "snip-snap",
@@ -992,14 +1021,15 @@ export const VAULT=[
    "15 min sessions"
   ],
   "cover": "arcade/covers/snip-snap.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "spell-and-smash",
   "title": "Spell & Smash",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Draw a spell, it turns solid and falls: smash the grinning Gourdlins, keep the sleepy Moonkins safe. Less paint, more stars.",
-  "how": "Draw a spell with one finger and let go: it sets into solid moon-candy and falls. Use it to smash every grinning Gourdlin and keep every sleepy Moonkin in one piece. A touch, a hard fall, spikes or a blast will crack one.",
+  "how": "Co-created with a teammate. Draw a spell with one finger and let go: it sets into solid moon-candy and falls. Use it to smash every grinning Gourdlin and keep every sleepy Moonkin in one piece. A touch, a hard fall, spikes or a blast will crack one.",
   "genre": "Physics puzzle",
   "orient": "land",
   "play": "games/spell-and-smash/",
@@ -1011,14 +1041,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/spell-and-smash.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "wind-up-agent",
   "title": "Wind-Up Agent",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "A tin spy, one cork and a shelf full of trouble. Knock the right toy and keep the plush friends safe.",
-  "how": "Midnight in the toy shop. The clockwork goons have taken the plush toys hostage, and you are the Wind-Up Agent, bolted to your display stand with a tool in your hand.",
+  "how": "Co-created with a teammate. Midnight in the toy shop. The clockwork goons have taken the plush toys hostage, and you are the Wind-Up Agent, bolted to your display stand with a tool in your hand.",
   "genre": "Physics Puzzle",
   "orient": "land",
   "play": "games/wind-up-agent/",
@@ -1030,14 +1061,15 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/wind-up-agent.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "bone-domino",
   "title": "Bone Domino",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Night at a natural-history museum: lay a domino chain through the halls, hit every floor switch and keep the falls away from fragile exhibits.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Domino puzzle",
   "orient": "land",
   "play": "games/bone-domino/",
@@ -1049,14 +1081,15 @@ export const VAULT=[
    "Physics"
   ],
   "cover": "arcade/covers/bone-domino.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "captains-bottle",
   "title": "Captain's Bottle",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "A pirate ship inside a bottle: fire a tiny mortar and break every tin pirate on each deck.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Physics shooter",
   "orient": "land",
   "play": "games/captains-bottle/",
@@ -1068,7 +1101,8 @@ export const VAULT=[
    "Physics"
   ],
   "cover": "arcade/covers/captains-bottle.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "ink-library",
@@ -1087,14 +1121,15 @@ export const VAULT=[
    "200 levels"
   ],
   "cover": "arcade/covers/ink-library.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "lantern-bandit",
   "title": "Lantern Bandit",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "A raccoon thief untangles rubber bands of light over a night city: free the bands in the right order, collect keys, open lockboxes.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Untangle puzzle",
   "orient": "land",
   "play": "games/lantern-bandit/",
@@ -1106,14 +1141,15 @@ export const VAULT=[
    "Puzzle"
   ],
   "cover": "arcade/covers/lantern-bandit.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "ice-workshop",
   "title": "Ice Workshop",
   "section": "Vault · Physics & drawing puzzles",
   "blurb": "Cut the shadows, keep the fireflies safe and bring the light back to a frozen workshop.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Cutting puzzle",
   "orient": "land",
   "play": "games/ice-workshop/",
@@ -1125,7 +1161,8 @@ export const VAULT=[
    "Puzzle"
   ],
   "cover": "arcade/covers/ice-workshop.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "weave-and-roll",
@@ -1143,7 +1180,8 @@ export const VAULT=[
    "One thumb"
   ],
   "cover": "arcade/covers/weave-and-roll.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "big-top-brawl",
@@ -1162,14 +1200,15 @@ export const VAULT=[
    "4 min sessions"
   ],
   "cover": "arcade/covers/big-top-brawl.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "blot-shot",
   "title": "Blot Shot",
   "section": "Vault · Arcade & duels",
   "blurb": "Time each tap to the spin: your paint blaster flies on its own recoil.",
-  "how": "A tumbling paint blaster has no wings — only its kick. Every shot pushes it the opposite way, so tap when the barrel swings back and down, wait when it doesn't, and save your paint for the next hill.",
+  "how": "Co-created with a teammate. A tumbling paint blaster has no wings — only its kick. Every shot pushes it the opposite way, so tap when the barrel swings back and down, wait when it doesn't, and save your paint for the next hill.",
   "genre": "Recoil arcade",
   "orient": "land",
   "play": "games/blot-shot/",
@@ -1181,14 +1220,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/blot-shot.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "floe-high",
   "title": "Floe High",
   "section": "Vault · Arcade & duels",
   "blurb": "Time the edge. Keep the floe. Climb through eleven skies.",
-  "how": "Pebble the penguin rides drifting ice floes onto a tower rising out of a sunset sea. Tap when the edges line up: whatever hangs over breaks off and falls, and the next floe is that much smaller. Miss completely and the climb is over. Five clean seams in a row make the ice grow back a little.",
+  "how": "Co-created with a teammate. Pebble the penguin rides drifting ice floes onto a tower rising out of a sunset sea. Tap when the edges line up: whatever hangs over breaks off and falls, and the next floe is that much smaller. Miss completely and the climb is over. Five clean seams in a row make the ice grow back a little.",
   "genre": "Timing arcade",
   "orient": "land",
   "play": "games/floe-high/",
@@ -1200,14 +1240,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/floe-high.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "gulp-and-boom",
   "title": "Gulp & Boom",
   "section": "Vault · Arcade & duels",
   "blurb": "Swallow a bazaar in twenty seconds, then spit it at the colossus before he stomps your pit.",
-  "how": "You are Grit, a hungry antlion pit on the caravan route. Hold and drag to steer: anything that fits slides down your sand funnel, every bite fills the ring, and a full ring widens the pit so bigger loot becomes food — darts, chili peppers, cactus balls, pots, bombs, boomerangs, shields, cannons, magic lamps, powder kegs, festival rockets.",
+  "how": "Co-created with a teammate. You are Grit, a hungry antlion pit on the caravan route. Hold and drag to steer: anything that fits slides down your sand funnel, every bite fills the ring, and a full ring widens the pit so bigger loot becomes food — darts, chili peppers, cactus balls, pots, bombs, boomerangs, shields, cannons, magic lamps, powder kegs, festival rockets.",
   "genre": "Arcade",
   "orient": "land",
   "play": "games/gulp-and-boom/",
@@ -1219,14 +1260,15 @@ export const VAULT=[
    "4 min sessions"
   ],
   "cover": "arcade/covers/gulp-and-boom.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "icing-joust",
   "title": "Icing Joust",
   "section": "Vault · Arcade & duels",
   "blurb": "Pipe a cart out of icing, joust it into trouble — then rebuild your way to victory.",
-  "how": "Your piping bag holds a limited line of icing. Draw it through your cookie wheels and your gingerbread knight to build a cart — every bead is a real physical piece, so the shape decides what holds together, what tips over and where your lance meets the rival.",
+  "how": "Co-created with a teammate. Your piping bag holds a limited line of icing. Draw it through your cookie wheels and your gingerbread knight to build a cart — every bead is a real physical piece, so the shape decides what holds together, what tips over and where your lance meets the rival.",
   "genre": "Physics Duel",
   "orient": "land",
   "play": "games/icing-joust/",
@@ -1238,14 +1280,15 @@ export const VAULT=[
    "4 min sessions"
   ],
   "cover": "arcade/covers/icing-joust.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "loop-and-snip",
   "title": "Loop & Snip",
   "section": "Vault · Arcade & duels",
   "blurb": "Loop out to knit the hoop your colour — but your loose strand is your one weak spot.",
-  "how": "You are a little yarn ball on an embroidery hoop. Drag anywhere to steer: leave your knitted patch and a strand unspools behind you; loop back home and everything you circled is knitted in your colour — rivals' patches too.",
+  "how": "Co-created with a teammate. You are a little yarn ball on an embroidery hoop. Drag anywhere to steer: leave your knitted patch and a strand unspools behind you; loop back home and everything you circled is knitted in your colour — rivals' patches too.",
   "genre": "Territory io",
   "orient": "land",
   "play": "games/loop-and-snip/",
@@ -1257,7 +1300,8 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/loop-and-snip.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "mawsters",
@@ -1276,14 +1320,15 @@ export const VAULT=[
    "2 min sessions"
   ],
   "cover": "arcade/covers/mawsters.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "molten-mole",
   "title": "Molten Mole",
   "section": "Vault · Arcade & duels",
   "blurb": "Roll a steam cart under bouncing magma blobs. Blast them apart — then dodge the pieces.",
-  "how": "The volcano above the mole village is spitting living magma blobs. Bramble the mole rides a brass steam cart along the mine rail and fires a stream of hot rivets straight up.",
+  "how": "Co-created with a teammate. The volcano above the mole village is spitting living magma blobs. Bramble the mole rides a brass steam cart along the mine rail and fires a stream of hot rivets straight up.",
   "genre": "Cannon arcade",
   "orient": "land",
   "play": "games/molten-mole/",
@@ -1295,14 +1340,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/molten-mole.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "tick-and-toll",
   "title": "Tick & Toll",
   "section": "Vault · Arcade & duels",
   "blurb": "Turn the clock tower under a wind-up ball. Bounce safe, or fall three gaps and smash the next dial.",
-  "how": "Tick is a little wind-up ball dropping through a giant clock tower to ring the bell at the bottom. You never jump: drag to turn the tower and choose what Tick lands on next.",
+  "how": "Co-created with a teammate. Tick is a little wind-up ball dropping through a giant clock tower to ring the bell at the bottom. You never jump: drag to turn the tower and choose what Tick lands on next.",
   "genre": "Tower arcade",
   "orient": "land",
   "play": "games/tick-and-toll/",
@@ -1314,14 +1360,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/tick-and-toll.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "walrus-wallop",
   "title": "Walrus Wallop",
   "section": "Vault · Arcade & duels",
   "blurb": "Stop the needle. Slap the seal. Rule the ice.",
-  "how": "A young walrus takes on every pinniped of the North in a table-slapping championship. Tap when the brass needle swings into the green: the closer to the centre, the harder the wet, wobbly slap. Survive your rival's reply, knock them into the penguin crowd and climb from a sunny ice floe to the Aurora Crown.",
+  "how": "Co-created with a teammate. A young walrus takes on every pinniped of the North in a table-slapping championship. Tap when the brass needle swings into the green: the closer to the centre, the harder the wet, wobbly slap. Survive your rival's reply, knock them into the penguin crowd and climb from a sunny ice floe to the Aurora Crown.",
   "genre": "Timing duel",
   "orient": "land",
   "play": "games/walrus-wallop/",
@@ -1333,14 +1380,15 @@ export const VAULT=[
    "8 min sessions"
   ],
   "cover": "arcade/covers/walrus-wallop.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "whittle-and-roll",
   "title": "Whittle & Roll",
   "section": "Vault · Arcade & duels",
   "blurb": "Hold to carve a curl of wood, let go to roll it through walls, then launch it up the finish board.",
-  "how": "One finger, one blade. Hold to shave a curl off the log: the longer you hold, the bigger the roll. Let go and the roll tumbles ahead to smash brick walls, jam saws and drop through hoops while you keep carving.",
+  "how": "Co-created with a teammate. One finger, one blade. Hold to shave a curl off the log: the longer you hold, the bigger the roll. Let go and the roll tumbles ahead to smash brick walls, jam saws and drop through hoops while you keep carving.",
   "genre": "Arcade",
   "orient": "land",
   "play": "games/whittle-and-roll/",
@@ -1352,7 +1400,8 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/whittle-and-roll.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "mouse-heist",
@@ -1372,14 +1421,15 @@ export const VAULT=[
    "Co-op"
   ],
   "cover": "arcade/covers/mouse-heist.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "orbit-slap",
   "title": "Orbit Slap",
   "section": "Vault · Arcade & duels",
   "blurb": "Space air hockey: swing a mitten around the core, bend rocks toward the right receiver and protect the shields.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Orbit arcade",
   "orient": "land",
   "play": "games/orbit-slap/",
@@ -1390,7 +1440,8 @@ export const VAULT=[
    "Arcade"
   ],
   "cover": "arcade/covers/orbit-slap.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "catapult-siege",
@@ -1409,7 +1460,8 @@ export const VAULT=[
    "Duel"
   ],
   "cover": "arcade/covers/catapult-siege.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "manhole-munch",
@@ -1428,14 +1480,15 @@ export const VAULT=[
    "Io-style"
   ],
   "cover": "arcade/covers/manhole-munch.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "bone-horde",
   "title": "Bone Horde",
   "section": "Vault · Arcade & duels",
   "blurb": "Survive until dawn: raise and lead a growing skeleton horde against waves of villagers.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Horde survival",
   "orient": "land",
   "play": "games/bone-horde/",
@@ -1448,7 +1501,8 @@ export const VAULT=[
    "EN / RU"
   ],
   "cover": "arcade/covers/bone-horde.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "neon-slice",
@@ -1467,7 +1521,8 @@ export const VAULT=[
    "Reskin"
   ],
   "cover": "arcade/covers/neon-slice.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "deepbite",
@@ -1486,14 +1541,15 @@ export const VAULT=[
    "Reskin"
   ],
   "cover": "arcade/covers/deepbite.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "dunk-odyssey",
   "title": "Dunk Odyssey",
   "section": "Vault · Stunts & sports",
   "blurb": "Hold to flip, release to land. Slam the golden apple through seven painted myths.",
-  "how": "A one-finger stunt career inside a living Greek vase. Leap from crates, drums and flying Pegasi: hold to spin, let go to land feet-first, and slam the golden apple through the laurel hoop.",
+  "how": "Co-created with a teammate. A one-finger stunt career inside a living Greek vase. Leap from crates, drums and flying Pegasi: hold to spin, let go to land feet-first, and slam the golden apple through the laurel hoop.",
   "genre": "Stunt sports",
   "orient": "land",
   "play": "games/dunk-odyssey/",
@@ -1505,7 +1561,8 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/dunk-odyssey.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "flip-and-stick",
@@ -1524,14 +1581,15 @@ export const VAULT=[
    "3 min sessions"
   ],
   "cover": "arcade/covers/flip-and-stick.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "par-avion",
   "title": "Par Avion",
   "section": "Vault · Stunts & sports",
   "blurb": "Time a swing, golf around a tiny planet, airmail yourself to the next one.",
-  "how": "An airmail golf tour across three tiny poster planets. Stop the needle on the postal-scale dial to launch, watch the golden route line arc over the curved horizon, and see what your ball meets on the way: lighthouses, leaning towers, basalt organs, steam vents, crystal spires and bounce caps.",
+  "how": "Co-created with a teammate. An airmail golf tour across three tiny poster planets. Stop the needle on the postal-scale dial to launch, watch the golden route line arc over the curved horizon, and see what your ball meets on the way: lighthouses, leaning towers, basalt organs, steam vents, crystal spires and bounce caps.",
   "genre": "Golf launcher",
   "orient": "land",
   "play": "games/par-avion/",
@@ -1543,7 +1601,8 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/par-avion.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "midnight-garage",
@@ -1562,7 +1621,8 @@ export const VAULT=[
    "Racing"
   ],
   "cover": "arcade/covers/midnight-garage.jpg",
-  "platforms": "Desktop"
+  "platforms": "Desktop",
+  "by": "me"
  },
  {
   "id": "tormentone",
@@ -1581,14 +1641,15 @@ export const VAULT=[
    "RU"
   ],
   "cover": "arcade/covers/tormentone.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "hunch-theatre",
   "title": "Hunch Theatre",
   "section": "Vault · Story & choice",
   "blurb": "A detective play on a paper stage: pick one of two props, watch the scene turn.",
-  "how": "A comic detective anthology performed by cut-paper puppets in a little toy theatre. Inspector Hunch and Wisp, a paper moth with a lantern, solve 48 cases in six acts.",
+  "how": "Co-created with a teammate. A comic detective anthology performed by cut-paper puppets in a little toy theatre. Inspector Hunch and Wisp, a paper moth with a lantern, solve 48 cases in six acts.",
   "genre": "Choice puzzle",
   "orient": "land",
   "play": "games/hunch-theatre/",
@@ -1600,14 +1661,15 @@ export const VAULT=[
    "4 min sessions"
   ],
   "cover": "arcade/covers/hunch-theatre.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "nose-for-trouble",
   "title": "Nose for Trouble",
   "section": "Vault · Story & choice",
   "blurb": "A claymation life of tall tales: pick the fib the listener will believe — every lie stretches Milo's nose.",
-  "how": "Milo is five when a fussy pocket fairy catches him lying about his report card and curses him: every lie pulls his plasticine nose a little longer. So he decides to become the best liar in the world.",
+  "how": "Co-created with a teammate. Milo is five when a fussy pocket fairy catches him lying about his report card and curses him: every lie pulls his plasticine nose a little longer. So he decides to become the best liar in the world.",
   "genre": "Narrative puzzle",
   "orient": "land",
   "play": "games/nose-for-trouble/",
@@ -1619,14 +1681,15 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/nose-for-trouble.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "plot-twist",
   "title": "Plot Twist!",
   "section": "Vault · Story & choice",
   "blurb": "Dottie is in trouble on every page of her comic. Ink the one item that saves her!",
-  "how": "Dottie is the fearless heroine of a pulpy adventure comic, and you are her artist. Every page drops her into a cartoon peril: a pan on fire, a frozen lake, a mummy, a gorgon, a runaway cart. Two items wait at the bottom of the page. Ink one into the panel and watch the story play out.",
+  "how": "Co-created with a teammate. Dottie is the fearless heroine of a pulpy adventure comic, and you are her artist. Every page drops her into a cartoon peril: a pan on fire, a frozen lake, a mummy, a gorgon, a runaway cart. Two items wait at the bottom of the page. Ink one into the panel and watch the story play out.",
   "genre": "Choice puzzle",
   "orient": "land",
   "play": "games/plot-twist/",
@@ -1638,14 +1701,15 @@ export const VAULT=[
    "4 min sessions"
   ],
   "cover": "arcade/covers/plot-twist.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "do-not-enter",
   "title": "Do Not Enter!",
   "section": "Vault · Story & choice",
   "blurb": "A Christmas-comedy home defence: in three nights find household items, set 18 traps and hold the house until the police arrive.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Home defence",
   "orient": "land",
   "play": "games/do-not-enter/",
@@ -1657,14 +1721,15 @@ export const VAULT=[
    "RU / EN"
   ],
   "cover": "arcade/covers/do-not-enter.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "one-grown-up",
   "title": "One Grown-Up",
   "section": "Vault · Story & choice",
   "blurb": "Co-op comedy: three fifth-graders in one of Dad's coats pretend to be an adult. Legs, arms and head are different players.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Co-op comedy",
   "orient": "land",
   "play": "games/one-grown-up/",
@@ -1676,7 +1741,8 @@ export const VAULT=[
    "RU"
   ],
   "cover": "arcade/covers/one-grown-up.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "panic-key",
@@ -1695,14 +1761,15 @@ export const VAULT=[
    "RU"
   ],
   "cover": "arcade/covers/panic-key.jpg",
-  "platforms": "Desktop"
+  "platforms": "Desktop",
+  "by": "me"
  },
  {
   "id": "dot-doesnt-nap",
   "title": "Dot Doesn't Nap",
   "section": "Vault · Story & choice",
   "blurb": "A nursery noir: nap time at a kindergarten, and Dot has other plans. Sneak past the grown-ups and get back to your mat before anyone notices.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Stealth",
   "orient": "land",
   "play": "games/dot-doesnt-nap/",
@@ -1713,14 +1780,15 @@ export const VAULT=[
    "Stealth"
   ],
   "cover": "arcade/covers/dot-doesnt-nap.jpg",
-  "platforms": "Desktop"
+  "platforms": "Desktop",
+  "by": "team"
  },
  {
   "id": "prop-star",
   "title": "Prop Star",
   "section": "Vault · Story & choice",
   "blurb": "You are an actor dressed as a prop on a film set: blend in where you fit and freeze whenever the director looks your way.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Prop hunt",
   "orient": "land",
   "play": "games/prop-star/",
@@ -1732,7 +1800,8 @@ export const VAULT=[
    "2 players"
   ],
   "cover": "arcade/covers/prop-star.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "the-cleaner",
@@ -1752,7 +1821,8 @@ export const VAULT=[
    "RU"
   ],
   "cover": "arcade/covers/the-cleaner.jpg",
-  "platforms": "Desktop"
+  "platforms": "Desktop",
+  "by": "me"
  },
  {
   "id": "anomaly",
@@ -1771,7 +1841,8 @@ export const VAULT=[
    "Stealth"
   ],
   "cover": "arcade/covers/anomaly.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "bust-stop",
@@ -1790,7 +1861,8 @@ export const VAULT=[
    "20 min sessions"
   ],
   "cover": "arcade/covers/bust-stop.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "dr-pips-pantry-clinic",
@@ -1809,14 +1881,15 @@ export const VAULT=[
    "15 min sessions"
   ],
   "cover": "arcade/covers/dr-pips-pantry-clinic.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "haggle-hollow",
   "title": "Haggle Hollow",
   "section": "Vault · Craft, sim & idle",
   "blurb": "One more toy, or take the deal? Read the trader's mood before they walk away.",
-  "how": "Forest kids climb up to Hazel the squirrel's treehouse to swap fidget toys. Put a toy on your side of the crate, watch the counter-offer, read the trader's mood, and ask for one more or take the deal before they walk away.",
+  "how": "Co-created with a teammate. Forest kids climb up to Hazel the squirrel's treehouse to swap fidget toys. Put a toy on your side of the crate, watch the counter-offer, read the trader's mood, and ask for one more or take the deal before they walk away.",
   "genre": "Toy Bargaining",
   "orient": "land",
   "play": "games/haggle-hollow/",
@@ -1828,7 +1901,8 @@ export const VAULT=[
    "6 min sessions"
   ],
   "cover": "arcade/covers/haggle-hollow.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "midnight-munch",
@@ -1847,7 +1921,8 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/midnight-munch.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "pocket-quarry",
@@ -1866,14 +1941,15 @@ export const VAULT=[
    "5 min sessions"
   ],
   "cover": "arcade/covers/pocket-quarry.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  },
  {
   "id": "foam-patrol",
   "title": "Foam Patrol",
   "section": "Vault · Craft, sim & idle",
   "blurb": "A little cleaning robot sprays foam and scrubs rooms clean. Drag to roll, hold to spray.",
-  "how": "Standalone prototype: designed by me and built with AI coding agents from my spec, then playtested and tuned.",
+  "how": "Co-created with a teammate and built with AI coding agents; I directed, playtested and tuned it.",
   "genre": "Cleaning sim",
   "orient": "land",
   "play": "games/foam-patrol/",
@@ -1885,7 +1961,8 @@ export const VAULT=[
    "Cleaning"
   ],
   "cover": "arcade/covers/foam-patrol.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "team"
  },
  {
   "id": "hexhold",
@@ -1905,7 +1982,8 @@ export const VAULT=[
    "EN / RU"
   ],
   "cover": "arcade/covers/hexhold.jpg",
-  "platforms": "Phone · Desktop"
+  "platforms": "Phone · Desktop",
+  "by": "me"
  }
 ];
 export const STATS=[[String(GAMES.length + VAULT.length),"browser games & prototypes"],[String(TEARDOWNS.length),"public game teardowns"],[String(PROJECTS.filter(p => p.zone === "Roblox").length),"Roblox project cases"]];
