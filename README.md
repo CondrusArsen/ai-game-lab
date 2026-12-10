@@ -2,7 +2,7 @@
 
 **My GitHub is a game you can walk in.** A 3D night market of games I made with AI agents: play them right there, read the 69 teardowns behind them, and see the projects around them.
 
-### ▶ [Walk the market](https://condrusarsen.github.io/ai-game-lab/) · [Open as a list](https://condrusarsen.github.io/ai-game-lab/list/)
+### ▶ [Open the portfolio](https://condrusarsen.github.io/ai-game-lab/) · [All games as a list](https://condrusarsen.github.io/ai-game-lab/list/) · [3D market](https://condrusarsen.github.io/ai-game-lab/market.html)
 
 <a href="https://condrusarsen.github.io/ai-game-lab/"><img src="arcade/og.jpg" alt="AI Game Market: a neon 3D market of playable games" width="720"></a>
 
