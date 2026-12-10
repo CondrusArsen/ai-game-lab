@@ -9,10 +9,10 @@
 I'm **Arseni Atrokhov**, an AI-assisted game developer and designer (Roblox/Luau, HTML5). I take a game from teardown to a playable, tested build: I make the design decisions and own the quality, AI coding agents write most of the code.
 
 - **83 playable games**: 26 in the main rows, 57 more prototypes in the Vault.
-- **69 teardowns** of reference games, 17 of them Roblox hits: core loop, rules, economy, first session. A public sample of the 600+ games I have analysed.
-- **Workshop**: Roblox projects, a match-3 design case study, paid UI/UX client work (Figma), tools.
+- **69 teardowns** of reference games, 17 of them Roblox hits: core loop, rules, economy, first session. A public sample of the 400+ games I have analysed.
+- **Workshop**: Roblox projects, a match-3 design case study, small UI/UX freelance orders (Figma), tools.
 
-Most of these games were made from July to October 2026 in a small studio that builds games with AI agents: many I built solo, some together with a teammate.
+Most of these games were made from July to October 2026 in a small studio that builds games with AI agents: 45 I built solo and 38 together with a teammate — every game is labelled.
 
 Everything runs in the browser. Most games work on a phone.
 
@@ -98,8 +98,8 @@ The full market is the main portfolio: 83 browser games and prototypes and 69 te
 | **Arcane Orchard RPG** (Roblox) | Co-op Roblox magic RPG: 7 spells, server-authoritative shop and economy, data-driven enemy AI, Rojo + CI toolchain. AI-assisted refactor under my direction; the NPC system is my hand-written code. | [Code on GitHub](https://github.com/CondrusArsen/arcane-orchard-rpg) |
 | **Roblox Feature Pack** (Roblox) | Roblox fundamentals test: pressure plate, GUI clicker with saves, kill parts and checkpoints, tweening. Strict Luau, unit tests, CI. The original 2025 submission is Luau I wrote by hand in Studio (tag original-2025); later refactored with AI. | [Code on GitHub](https://github.com/CondrusArsen/roblox-feature-pack) · [Hand-written original](https://github.com/CondrusArsen/roblox-feature-pack/tree/original-2025) |
 | **Match-3 Design Case Study** (Game design) | Three design documents for a casual F2P match-3: the first 200 levels of two hit games compared, a 2×2 ten-layer obstacle with booster rules, and a collection event concept. Analysis and design by me; visuals explored with AI. Documents in Russian. | [Case study on GitHub](https://github.com/CondrusArsen/match3-game-design-case-study) |
-| **Blackjack Mobile Game UI** (UI/UX) | Paid client project: full Figma screen flow for a casino-style mobile mini-game, from menu to coin shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/blackjack-mobile-game-ui) |
-| **Among Us Story Quiz UI** (UI/UX) | Paid client project: mobile fan-quiz UI with level progression, lives, feedback screens and a shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/among-us-story-mobile-quiz-ui) |
+| **Blackjack Mobile Game UI** (UI/UX) | Small freelance order: full Figma screen flow for a casino-style mobile mini-game, from menu to coin shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/blackjack-mobile-game-ui) |
+| **Among Us Story Quiz UI** (UI/UX) | Small freelance order: mobile fan-quiz UI with level progression, lives, feedback screens and a shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/among-us-story-mobile-quiz-ui) |
 | **School Journal Bot** (Tools) | Telegram bot for class teachers: classes, students, grades by voice or text, reports and Excel export. Python, aiogram, SQLite. Built with AI for my own teaching work. | [Code on GitHub](https://github.com/CondrusArsen/school-journal-bot) |
 | **Mini Movie Journal** (Tools) | Personal film and series catalog: search, genre filters, sorting, details pages and a saved light/dark theme. Vanilla JS. Learning project, polished with AI. | [Code on GitHub](https://github.com/CondrusArsen/film-catalog-frontend) |
 
