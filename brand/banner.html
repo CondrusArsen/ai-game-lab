@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Баннер LinkedIn 1584×396. Рендер: chrome --headless --window-size=1584,396 --screenshot banner.html?lang=ru|en -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:U;src:url(../home/fonts/unbounded-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:U;src:url(../home/fonts/unbounded-cyrillic-800-normal.woff2);font-weight:800;unicode-range:U+0400-045F}
+@font-face{font-family:I;src:url(../home/fonts/inter-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:I;src:url(../home/fonts/inter-cyrillic-600-normal.woff2);font-weight:600;unicode-range:U+0400-045F}
+*{margin:0;box-sizing:border-box}
+html,body{width:1584px;height:396px;overflow:hidden;background:#120d2b;color:#fff;font:600 18px I,sans-serif}
+.bg{position:absolute;inset:0;background:url(../desk/img/wall-desktop.webp) 0% 55%/1584px auto;filter:saturate(1.25) brightness(1.15)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,32,0) 0%,rgba(12,8,32,.25) 22%,rgba(12,8,32,.82) 40%,rgba(12,8,32,.78) 66%,rgba(12,8,32,.35) 100%)}
+.txt{position:absolute;left:470px;top:58px;width:600px}
+.k{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:15px;white-space:nowrap}
+.k i{width:9px;height:9px;border-radius:50%;background:#5ee6a0;box-shadow:0 0 0 4px rgba(94,230,160,.25)}
+h1{margin:18px 0 10px;font:800 44px/1.05 U,sans-serif;letter-spacing:-1px}
+h1 b{display:block;color:#ffd23f}
+p{color:#d8d0ff;font-size:19px;line-height:1.4}
+.facts{display:flex;gap:10px;margin-top:20px}
+.facts span{padding:9px 14px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.18);font-size:15px;white-space:nowrap}
+.facts b{font:800 18px U,sans-serif;color:#ffd23f;margin-right:6px}
+.shot{position:absolute;right:46px;top:46px;width:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px -10px rgba(0,0,0,.7),0 0 0 6px rgba(255,255,255,.04);transform:perspective(1200px) rotateY(-14deg) rotateX(4deg)}
+.shot img{display:block;width:100%}
+.url{position:absolute;right:56px;bottom:30px;font-size:16px;color:#ffd23f}
+.url::before{content:"▶ ";color:#fff}
+</style></head><body>
+<div class="bg"></div>
+<div class="txt">
+  <span class="k"><i></i><span id="st"></span></span>
+  <h1 id="h"></h1>
+  <p id="p"></p>
+  <div class="facts" id="f"></div>
+</div>
+<div class="shot"><img src="shot-3-games.jpg" alt=""></div>
+<div class="url">condrusarsen.github.io/ai-game-lab</div>
+<script>
+const T = {
+  ru: { st: 'Открыт к работе · удалённо, Гомель, Минск', h: 'AI-разработчик<b>игр и прототипов</b>', p: 'Довожу идею до играбельной сборки за дни: ТЗ и приёмка — мои, код пишут ИИ-агенты.',
+        f: [['80+', 'веб-игр, 40+ сам'], ['3', 'Roblox-игры'], ['400+', 'разборов игр']] },
+  en: { st: 'Open to work · remote, Gomel or Minsk', h: 'AI Game Developer<b>& Prototyper</b>', p: 'I take an idea to a playable build in days: I write the spec and sign off, AI agents write the code.',
+        f: [['80+', 'browser games, 40+ solo'], ['3', 'Roblox games'], ['400+', 'game teardowns']] },
+};
+const L = T[new URLSearchParams(location.search).get('lang')] || T.ru;
+st.textContent = L.st; h.innerHTML = L.h; p.textContent = L.p;
+f.innerHTML = L.f.map(([b, s]) => `<span><b>${b}</b>${s}</span>`).join('');
+</script>
+</body></html>

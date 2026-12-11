@@ -1,28 +1,38 @@
-# AI Game Market
+<a href="https://condrusarsen.github.io/ai-game-lab/"><img src="brand/header.svg" alt="Arseni Atrokhov — AI Game Developer & Prototyper. Open to work · remote, Gomel or Minsk" width="100%"></a>
 
-**My GitHub is a game you can walk in.** A 3D night market of games I made with AI agents: play them right there, read the 69 teardowns behind them, and see the projects around them.
+# Arseni OS — a portfolio you can use
 
-### ▶ [Open the portfolio](https://condrusarsen.github.io/ai-game-lab/) · [All games as a list](https://condrusarsen.github.io/ai-game-lab/list/) · [3D market](https://condrusarsen.github.io/ai-game-lab/market.html)
+**I take an idea to a playable build in days: I write the spec and sign off, AI agents write the code.**
+This repository is my portfolio site, built as a small operating system: unlock it, open apps, play the games inside windows, catch an AI agent's bug and read the teardowns.
 
-<a href="https://condrusarsen.github.io/ai-game-lab/"><img src="arcade/og.jpg" alt="AI Game Market: a neon 3D market of playable games" width="720"></a>
+### ▶ [Open the site](https://condrusarsen.github.io/ai-game-lab/) · [Games](https://condrusarsen.github.io/ai-game-lab/#games) · [How a game is built](https://condrusarsen.github.io/ai-game-lab/#how) · [Teardowns](https://condrusarsen.github.io/ai-game-lab/#teardowns) · [CV](https://condrusarsen.github.io/ai-game-lab/#cv) · [Contact](https://condrusarsen.github.io/ai-game-lab/#contact)
 
-I'm **Arseni Atrokhov**, an AI-assisted game developer and designer (Roblox/Luau, HTML5). I take a game from teardown to a playable, tested build: I make the design decisions and own the quality, AI coding agents write most of the code.
+<a href="https://condrusarsen.github.io/ai-game-lab/"><img src="brand/tour.gif" alt="A tour of the site: lock screen, chat guide, games, the build-a-game pipeline, teardowns, about" width="100%"></a>
 
-- **83 playable games**: 26 in the main rows, 57 more prototypes in the Vault.
-- **69 teardowns** of reference games, 17 of them Roblox hits: core loop, rules, economy, first session. A public sample of the 400+ games I have analysed.
-- **Workshop**: Roblox projects, a match-3 design case study, small UI/UX freelance orders (Figma), tools.
+- **80+ browser games and prototypes with AI agents, 40+ solo** — every game is labelled «solo» or «with a teammate».
+- **3 Roblox games:** one published, a new core in progress, one co-built.
+- **400+ game teardowns (≈150 Roblox)** on my own AI pipelines; the public sample is below.
+- **6.5 years teaching programming, ≈14,000 student sessions;** maths degree.
+- **4 months on contract at a game studio** (July–October 2026).
 
-Most of these games were made from July to October 2026 in a small studio that builds games with AI agents: 45 I built solo and 38 together with a teammate — every game is labelled.
+Agents write the code; I set the task, review and test every build. I write Luau myself and read/edit JS/TS with AI.
 
-Everything runs in the browser. Most games work on a phone.
+| Inside the site | |
+|---|---|
+| **Messages** | a chat guide: answers the usual recruiter questions and opens the right app |
+| **Games** | flagships first, then two shelves: made solo and with a teammate; games run right in the window |
+| **How a game is built** | five interactive steps: teardown → spec → agents (find the bug) → playtest → ship (decide from metrics) |
+| **Teardowns** | the public sample of my teardowns, by category |
+| **CV** | one page per role, PDF |
+| **About** | my career as version history, from v1.0 «Mathematics» to v5.0 «AI game development» |
 
-## Current Roblox projects and CV
+Personal links for a vacancy (`?for=<code>`) open the site with the right role and CV. The older pages stay available: [classic page](https://condrusarsen.github.io/ai-game-lab/classic.html) · [all games as a list](https://condrusarsen.github.io/ai-game-lab/list/) · [3D market](https://condrusarsen.github.io/ai-game-lab/market.html).
 
-- **[SoapCutting / +1 Knife Size Every Cut](https://www.roblox.com/games/102709455340707)** — my own published pet project; [development case](https://github.com/CondrusArsen/CondrusArsen/tree/main/projects/soap-cutting). A new cutting and onboarding redesign is in progress.
-- **[Fish & Survive: Zombie Lake](https://www.roblox.com/games/134519178428493)** — ongoing collaborative development: client/server scripts, UI, map and model work, lobby/match teleports and shared persistence. My collaborator and I develop mechanics together.
-- **[CV and developer profile](https://github.com/CondrusArsen)** — Roblox/game prototyping, junior game design and local AI-tool projects.
+## Roblox
 
-The full market is the main portfolio: 83 browser games and prototypes and 69 teardowns, with individual and collaborative work across different genres. Deep Contract is one example, alongside 12-Second Heist, Breaking Storm Live and the rest of the catalogue.
+- **[+1 Knife Size Every Cut](https://www.roblox.com/games/102709455340707)** — my published game: launch → metrics (D1 2.4%, icon CTR 1.6%) → I replaced the core and built a new prototype.
+- **[Fish & Survive: Zombie Lake](https://www.roblox.com/games/134519178428493)** — co-built: my part is hypotheses, prototypes, assembly with AI and control of every mechanic.
+- **[Dice & Dash](https://www.roblox.com/games/70861231474704)** — published as «Crack Eggs, Steal Pets»; a new core is in progress.
 
 ## Games
 
@@ -78,7 +88,7 @@ The full market is the main portfolio: 83 browser games and prototypes and 69 te
 | <img src="arcade/covers/silk-until-dawn.jpg" width="120" alt=""> | **Silk Until Dawn** | One night as a garden spider: string silk with Verlet physics, catch moths at the lantern, eat before dawn. | [Play](https://condrusarsen.github.io/ai-game-lab/games/silk-until-dawn/) |
 | <img src="arcade/covers/lab.jpg" width="120" alt=""> | **Life Lab** | Character-animation sandbox: tap the ground and the felt courier walks there. | [Play](https://condrusarsen.github.io/ai-game-lab/games/lab/) |
 
-## The Vault: 57 more prototypes
+## The Vault: more prototypes
 
 **Physics & drawing puzzles**: [Band Bandit](https://condrusarsen.github.io/ai-game-lab/games/band-bandit/) · [Bubblewreck](https://condrusarsen.github.io/ai-game-lab/games/bubblewreck/) · [Clay Fix!](https://condrusarsen.github.io/ai-game-lab/games/clay-fix/) · [Dig & Bloom](https://condrusarsen.github.io/ai-game-lab/games/dig-and-bloom/) · [Glub Glub](https://condrusarsen.github.io/ai-game-lab/games/glub-glub/) · [Houseplant Heist](https://condrusarsen.github.io/ai-game-lab/games/houseplant-heist/) · [Moon Buddies](https://condrusarsen.github.io/ai-game-lab/games/moon-buddies/) · [Moonshot Marshal](https://condrusarsen.github.io/ai-game-lab/games/moonshot-marshal/) · [Snip Snap](https://condrusarsen.github.io/ai-game-lab/games/snip-snap/) · [Spell & Smash](https://condrusarsen.github.io/ai-game-lab/games/spell-and-smash/) · [Wind-Up Agent](https://condrusarsen.github.io/ai-game-lab/games/wind-up-agent/) · [Bone Domino](https://condrusarsen.github.io/ai-game-lab/games/bone-domino/) · [Captain's Bottle](https://condrusarsen.github.io/ai-game-lab/games/captains-bottle/) · [Ink Library](https://condrusarsen.github.io/ai-game-lab/games/ink-library/) · [Lantern Bandit](https://condrusarsen.github.io/ai-game-lab/games/lantern-bandit/) · [Ice Workshop](https://condrusarsen.github.io/ai-game-lab/games/ice-workshop/) · [Weave & Roll](https://condrusarsen.github.io/ai-game-lab/games/weave-and-roll/)
 
@@ -98,8 +108,8 @@ The full market is the main portfolio: 83 browser games and prototypes and 69 te
 | **Arcane Orchard RPG** (Roblox) | Co-op Roblox magic RPG: 7 spells, server-authoritative shop and economy, data-driven enemy AI, Rojo + CI toolchain. AI-assisted refactor under my direction; the NPC system is my hand-written code. | [Code on GitHub](https://github.com/CondrusArsen/arcane-orchard-rpg) |
 | **Roblox Feature Pack** (Roblox) | Roblox fundamentals test: pressure plate, GUI clicker with saves, kill parts and checkpoints, tweening. Strict Luau, unit tests, CI. The original 2025 submission is Luau I wrote by hand in Studio (tag original-2025); later refactored with AI. | [Code on GitHub](https://github.com/CondrusArsen/roblox-feature-pack) · [Hand-written original](https://github.com/CondrusArsen/roblox-feature-pack/tree/original-2025) |
 | **Match-3 Design Case Study** (Game design) | Three design documents for a casual F2P match-3: the first 200 levels of two hit games compared, a 2×2 ten-layer obstacle with booster rules, and a collection event concept. Analysis and design by me; visuals explored with AI. Documents in Russian. | [Case study on GitHub](https://github.com/CondrusArsen/match3-game-design-case-study) |
-| **Blackjack Mobile Game UI** (UI/UX) | Small freelance order: full Figma screen flow for a casino-style mobile mini-game, from menu to coin shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/blackjack-mobile-game-ui) |
-| **Among Us Story Quiz UI** (UI/UX) | Small freelance order: mobile fan-quiz UI with level progression, lives, feedback screens and a shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/among-us-story-mobile-quiz-ui) |
+| **Blackjack Mobile Game UI** (UI, Figma) | Full Figma screen flow for a casino-style mobile mini-game, from menu to coin shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/blackjack-mobile-game-ui) |
+| **Among Us Story Quiz UI** (UI, Figma) | Mobile fan-quiz UI with level progression, lives, feedback screens and a shop. Designed by hand in Figma. | [Screens on GitHub](https://github.com/CondrusArsen/among-us-story-mobile-quiz-ui) |
 | **School Journal Bot** (Tools) | Telegram bot for class teachers: classes, students, grades by voice or text, reports and Excel export. Python, aiogram, SQLite. Built with AI for my own teaching work. | [Code on GitHub](https://github.com/CondrusArsen/school-journal-bot) |
 | **Mini Movie Journal** (Tools) | Personal film and series catalog: search, genre filters, sorting, details pages and a saved light/dark theme. Vanilla JS. Learning project, polished with AI. | [Code on GitHub](https://github.com/CondrusArsen/film-catalog-frontend) |
 
@@ -133,9 +143,12 @@ The full market is the main portfolio: 83 browser games and prototypes and 69 te
 ## Repository layout
 
 ```
-index.html        the 3D market (three.js, no build step)
-list/             the same content as a plain list
-arcade/           market code, data.js (single source for 3D and list), covers, clips
+index.html        Arseni OS — the home page (desk/ holds its code, icons and wallpapers)
+classic.html      the previous home page
+market.html       the 3D market (three.js, no build step)
+list/             all games as a plain list
+arcade/           data.js (single source of games and teardowns), covers, clips
+brand/            README header, site tour, LinkedIn banner, link preview
 games/<slug>/     playable builds
 teardowns/        teardown reports
 apps/             small web apps shown in the Workshop
@@ -151,4 +164,4 @@ Reference games belong to their developers and publishers; they were analysed fr
 
 ## Contact
 
-Arseni Atrokhov · [LinkedIn](https://www.linkedin.com/in/arseni-atrokhov/) · [GitHub](https://github.com/CondrusArsen)
+Arseni Atrokhov · **[Telegram @qintin](https://t.me/qintin)** · [arsen123593@gmail.com](mailto:arsen123593@gmail.com) · [LinkedIn](https://www.linkedin.com/in/arseni-atrokhov/) · [GitHub](https://github.com/CondrusArsen) · [Site](https://condrusarsen.github.io/ai-game-lab/)
