@@ -1,5 +1,5 @@
 import { GAMES, VAULT, TEARDOWNS } from '../arcade/data.js';
-import { ROLES, COMPANIES } from './companies.js';
+import { ROLES, findCompany } from './companies.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -13,7 +13,7 @@ const TOUCH = matchMedia('(pointer: coarse)').matches;
 
 // ---------- кто пришёл ----------
 const forKey = (q.get('for') || '').trim();
-const co = COMPANIES[forKey.toLowerCase()] || (forKey ? { name: forKey.slice(0, 40) } : null);
+const co = await findCompany(forKey);
 const roleId = ROLES[q.get('role')] ? q.get('role') : co?.role || 'proto';
 const role = ROLES[roleId];
 const nav = (navigator.language || 'ru').toLowerCase();

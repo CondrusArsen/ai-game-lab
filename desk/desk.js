@@ -1,5 +1,5 @@
 import { GAMES, VAULT, TEARDOWNS } from '../arcade/data.js';
-import { ROLES, COMPANIES } from '../studio/companies.js';
+import { ROLES, findCompany } from '../studio/companies.js';
 import { ME, LINKS, FACTS, FLAG, VERSIONS, BUILD, SPEC, DIFF, AGENT_LOG, TESTS, QUIZ, T, CHAT, FIT } from './content.js?v=2';
 
 // ---------- основа ----------
@@ -8,16 +8,17 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const q = new URLSearchParams(location.search);
 const LIVE = 'https://condrusarsen.github.io/ai-game-lab/';
 const onSite = location.hostname.endsWith('github.io');
-const media = (p) => (/^https?:/.test(p) ? p : '../' + p);
-const live = (p) => (/^https?:/.test(p) ? p : (onSite ? '../' : LIVE) + p);
-const ic = (id) => `img/ic/${id}.webp`;
+const ROOT = new URL('../', import.meta.url).href; // корень сайта — страница может лежать и в /, и в /desk/
+const media = (p) => (/^https?:/.test(p) ? p : ROOT + p);
+const live = (p) => (/^https?:/.test(p) ? p : (onSite ? ROOT : LIVE) + p);
+const ic = (id) => new URL(`img/ic/${id}.webp`, import.meta.url).href;
 const PHONE = matchMedia('(max-width: 760px)');
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (TOUCH && (navigator.hardwareConcurrency || 8) <= 4) document.body.classList.add('lite');
 
 const forKey = (q.get('for') || '').trim();
-const co = COMPANIES[forKey.toLowerCase()] || (forKey ? { name: forKey.slice(0, 40) } : null);
+const co = await findCompany(forKey);
 let roleId = ROLES[q.get('role')] ? q.get('role') : co?.role || 'proto';
 const nav = (navigator.language || 'ru').toLowerCase();
 let lang = q.get('lang') || co?.lang || (/^(ru|be|uk|kk)/.test(nav) ? 'ru' : 'en');
@@ -58,7 +59,7 @@ const APPS = {
   chat: { w: 390, h: 470, html: chatHtml, after: chatAfter },
   cv: { w: 860, h: 660, html: cvHtml },
   about: { w: 560, h: 640, html: aboutHtml },
-  studio: { w: 1020, h: 640, html: () => `<iframe src="../studio/?lang=${lang}${forKey ? '&for=' + encodeURIComponent(forKey) : ''}" title="Studio" style="width:100%;height:100%;border:0;display:block" allow="autoplay"></iframe>` },
+  studio: { w: 1020, h: 640, html: () => `<iframe src="${ROOT}studio/?lang=${lang}${forKey ? '&for=' + encodeURIComponent(forKey) : ''}" title="Studio" style="width:100%;height:100%;border:0;display:block" allow="autoplay"></iframe>` },
 };
 const appName = (id) => t('apps')[id];
 
@@ -396,7 +397,7 @@ function chatHtml() {
 function chatAfter() {
   showReplies();
   scrollChat();
-  if (!S.chat.started) { S.chat.started = true; go(co ? 'hiFor' : 'hi').then(() => push(`<button class="mcard" data-open="games" data-flag="glyuk" type="button"><img src="${media(FLAG[0].img)}" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:8px"><span><b>${esc(L(FLAG[0].t))}</b><small>${lang === 'ru' ? 'играется прямо здесь' : 'playable right here'}</small></span><em>▶ ${esc(t('play'))}</em></button>`)); }
+  if (!S.chat.started) { S.chat.started = true; go(co ? 'hiFor' : 'hi').then(() => S.chat.then ? go(S.chat.then) : push(`<button class="mcard" data-open="games" data-flag="glyuk" type="button"><img src="${media(FLAG[0].img)}" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:8px"><span><b>${esc(L(FLAG[0].t))}</b><small>${lang === 'ru' ? 'играется прямо здесь' : 'playable right here'}</small></span><em>▶ ${esc(t('play'))}</em></button>`)); }
 }
 const scrollChat = () => { const m = $('msgs'); if (m) m.scrollTop = m.scrollHeight; };
 function push(html) { S.chat.items.push(html); const m = $('msgs'); if (m) { m.insertAdjacentHTML('beforeend', html); scrollChat(); } }
@@ -480,5 +481,7 @@ lockText(); deskHtml(); setInterval(tick, 15000);
 window.__desk = { S, openApp, wins };
 
 // глубокая ссылка: #games, #build, #td, #chat, #cv, #about — сразу в приложение
-const deep = location.hash.slice(1);
+const ALIAS = { how: 'build', teardowns: 'td', resume: 'cv', contact: 'chat' };
+const deep = ALIAS[location.hash.slice(1)] || location.hash.slice(1);
+if (location.hash === '#contact') S.chat.then = 'contact';
 if (APPS[deep]) unlock(() => openApp(deep));
