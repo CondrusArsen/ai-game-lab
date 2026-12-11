@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0820">
+<title>Арсений Атрохов — AI-разработчик игр и прототипов</title>
+<meta name="description" content="Арсений Атрохов: AI-разработчик игр и прототипов. Довожу идею до играбельной сборки за дни: ТЗ и приёмка — мои, код пишут ИИ-агенты. 80+ веб-игр, 3 Roblox-игры, 400+ разборов. Открыт к работе.">
+<meta property="og:title" content="Арсений Атрохов — AI-разработчик игр и прототипов">
+<meta property="og:description" content="Довожу идею до играбельной сборки за дни: ТЗ и приёмка — мои, код пишут ИИ-агенты. Игры играются прямо на сайте.">
+<meta property="og:image" content="https://condrusarsen.github.io/ai-game-lab/home/img/glyuk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="img/wall-desktop.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="img/wall-phone.webp" media="(max-width: 760px)">
+<link rel="stylesheet" href="desk.css?v=3">
+</head>
+<body class="locked">
+<div class="wall" id="wall" aria-hidden="true"><div class="wall-img"></div><div class="orb o1"></div><div class="orb o2"></div><div class="grain"></div></div>
+
+<!-- экран блокировки: главное — обычным текстом, видно без JS -->
+<section class="lock" id="lock" aria-label="Арсений Атрохов">
+  <div class="lk-time"><b id="lk-clock">12:00</b><span id="lk-date"></span></div>
+  <div class="lk-notes" id="lk-notes"></div>
+  <div class="lk-card glass">
+    <div class="lk-ava"><img src="../home/img/me.jpg" alt="Арсений Атрохов" width="96" height="96"><i></i></div>
+    <h1 id="lk-name">Арсений Атрохов</h1>
+    <p class="lk-title" id="lk-title">AI-разработчик игр и прототипов</p>
+    <p class="lk-pitch" id="lk-pitch">Довожу идею до играбельной сборки за дни: ТЗ и приёмка — мои, код пишут ИИ-агенты.</p>
+    <p class="pill ok" id="lk-status">Открыт к работе · удалённо, Гомель, Минск</p>
+    <div class="lk-btns">
+      <button class="btn gold big" id="enter" type="button"><span id="enter-t">Войти</span> <kbd>↵</kbd></button>
+      <a class="btn glass-btn" id="lk-cv" href="../cv/Atrokhov_Arseniy_HTML5_AI_Game_Developer_RU.pdf" target="_blank" rel="noopener">Резюме</a>
+      <a class="btn glass-btn" href="https://t.me/qintin" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </div>
+  <button class="lk-lang" id="lk-lang" type="button" aria-label="Language">EN</button>
+</section>
+
+<header class="bar glass" id="bar">
+  <div class="bar-l"><span class="logo">A</span><b id="bar-name">Арсений Атрохов</b><span class="bar-role" id="bar-role">AI-разработчик игр и прототипов</span></div>
+  <div class="bar-r"><span class="bar-st"><i></i><span id="bar-st">Открыт к работе</span></span><button id="lang" type="button" aria-label="Language">EN</button><button id="bar-cv" type="button">Резюме</button><span id="clock"></span></div>
+</header>
+
+<main class="desk" id="desk">
+  <aside class="widgets" id="widgets"></aside>
+  <nav class="icons" id="icons" aria-label="Приложения"></nav>
+</main>
+
+<div class="wins" id="wins"></div>
+<div class="banner glass" id="banner" role="status" hidden></div>
+<nav class="dock glass" id="dock" aria-label="Док"></nav>
+
+<script type="module" src="desk.js?v=3"></script>
+</body>
+</html>
