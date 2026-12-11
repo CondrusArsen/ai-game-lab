@@ -75,7 +75,7 @@ document.getElementById('stats').innerHTML = STATS.map(([n, l]) => `<div><b>${n}
 const groups = [
   ...SECTIONS.map(s => ({ key: s, title: s, items: GAMES.filter(g => g.section === s), type: 'game' })),
   ...VAULT_SECTIONS.map(s => ({ key: s, title: s, items: VAULT.filter(g => g.section === s), type: 'vault' })),
-  ...[...new Set(PROJECTS.map(p => p.zone))].map(z => ({ key: z, title: z === 'UI/UX' ? 'UI/UX · small freelance orders' : z, items: PROJECTS.filter(p => p.zone === z), type: 'project' })),
+  ...[...new Set(PROJECTS.map(p => p.zone))].map(z => ({ key: z, title: z === 'UI/UX' ? 'UI/UX · Figma' : z, items: PROJECTS.filter(p => p.zone === z), type: 'project' })),
   ...[...new Set(TEARDOWNS.map(t => t.cat))].map(c => ({ key: 'Teardowns · ' + c, title: 'Teardowns · ' + c, items: TEARDOWNS.filter(t => t.cat === c), type: 'td' })),
 ];
 const filters = ['All', 'Solo', 'With a teammate', 'Games', ...SECTIONS, 'Vault', 'Teardowns', 'Roblox', 'Game design', 'UI/UX', 'Tools'];
