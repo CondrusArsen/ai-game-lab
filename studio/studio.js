@@ -160,6 +160,7 @@ const CITY = []; for (let x = -400; x < 2700;) { const w = 9 + rnd() * 16, h = 8
 const hero = { x: 70, y: FLOOR, vx: 0, vy: 0, ground: true, face: 1, anim: 0, target: null, goal: -1, stepT: 0 };
 const inp = { l: false, r: false, jump: false };
 let cur = -1, moved = false, time = 0, camX = 0, door = 0, doorOpen = false, catAwake = 0;
+let settle = 0, dimmed = false;
 let started = false, t0 = 0, stopAt = 0, got = 0, bubble = null, running = false, last = 0, lastSec = -1;
 const seen = new Set(), ach = new Set(), played = new Set(), parts = [];
 const state = { review: false, choice: null, tests: false };
@@ -179,11 +180,16 @@ function burst(x, y, colors, n, sp = 60, up = 40, grav = 160, life = 0.7) {
   if (RM) return;
   for (let i = 0; i < n; i++) parts.push({ x, y, vx: (Math.random() - 0.5) * sp, vy: -Math.random() * up - 10, g: grav, life: life * (0.6 + Math.random() * 0.6), c: colors[i % colors.length], s: 1 + Math.random() * 1.6 });
 }
-function toast(html, kind) {
+// уведомления идут по одному, без наслоения
+const toastQ = []; let toastBusy = false;
+function toast(html, kind) { toastQ.push([html, kind]); if (toastQ.length > 4) toastQ.splice(0, toastQ.length - 4); if (!toastBusy) nextToast(); }
+function nextToast() {
+  const item = toastQ.shift(); if (!item) { toastBusy = false; return; }
+  toastBusy = true;
   const box = $('toasts'), n = document.createElement('div');
-  n.className = 'toast ' + kind; n.innerHTML = html; box.append(n);
-  while (box.children.length > 3) box.firstChild.remove();
-  setTimeout(() => n.classList.add('out'), 3200); setTimeout(() => n.remove(), 3600);
+  n.className = 'toast ' + item[1]; n.innerHTML = item[0]; box.replaceChildren(n);
+  const hold = toastQ.length ? 1700 : 2600;
+  setTimeout(() => n.classList.add('out'), hold); setTimeout(() => { n.remove(); nextToast(); }, hold + 380);
 }
 let arriving = false;
 function unlock(id) {
@@ -241,9 +247,16 @@ function update(dt) {
 
   for (const c of COINS) if (!c.got && !c.cat && Math.abs(c.x - hero.x) < 12 && c.y > hero.y - 34 && c.y < hero.y + 2) collect(c);
 
+  // станция открывается, только когда герой остановился у неё: по пути панель не мелькает
   const near = ST.findIndex((s, i) => Math.abs(hero.x - stX(i)) < 100);
-  if (near !== -1 && near !== cur && (hero.goal < 0 || hero.goal === near)) arrive(near);
+  const stopped = hero.ground && hero.vx === 0;
+  if (near !== -1 && near !== cur) {
+    if (hero.goal === near && hero.target == null) arrive(near);
+    else if (hero.goal < 0) { settle = stopped ? settle + dt : 0; if (settle > 0.3) arrive(near); }
+  } else settle = 0;
   if (hero.target == null) hero.goal = -1;
+  const away = hero.vx !== 0 && near !== cur;
+  if (away !== dimmed) { dimmed = away; $('panel').classList.toggle('dim', away); }
 
   if (doorOpen) door += (1 - door) * Math.min(1, dt * 3);
   for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; } p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; }
@@ -524,113 +537,134 @@ const QUIPS = {
   en: { teardown: 'First: why do people play it?', spec: 'No checkboxes, no spec.', agents: 'Can you spot the agent’s bug?', playtest: 'Phone, PC, again.', metrics: 'Numbers don’t lie. Your call?', arcade: 'The wall posters are playable too!', hire: 'Your move.' },
 };
 
+const more = (html) => `<details class="more"><summary>${RU() ? 'Подробнее' : 'More'}</summary><div class="more-in">${html}</div></details>`;
+function head() {
+  if (cur < 0) return '';
+  const s = ST[cur];
+  const dots = ST.map((x, i) => `<i class="${i === cur ? 'on' : seen.has(x.id) ? 'seen' : ''}"></i>`).join('');
+  const nx = cur < ST.length - 1 ? `<button type="button" class="nx" data-go="${cur + 1}">${esc(L(ST[cur + 1]))} →</button>` : '';
+  const star = s.id === hot ? `<span class="foryou">★ ${RU() ? 'главное для роли' : 'key for the role'}</span>` : '';
+  return `<header class="ph"><span class="badge">${cur + 1}/7 · ${esc(L(s))}</span><span class="dots" aria-hidden="true">${dots}</span>${star}${nx}</header>`;
+}
+// пара «разбор → моя игра»: сначала та, чья игра есть в подборке компании
+const pairsFor = () => {
+  const ok = PAIRS.map(([a, b]) => [tdById(a), byId(b)]).filter(([a, b]) => a && b);
+  return [...ok.filter(([, b]) => picks.some((p) => p.id === b.id)), ...ok.filter(([, b]) => !picks.some((p) => p.id === b.id))];
+};
+
 const PANELS = {
   intro() {
     const ru = RU();
     const keys = TOUCH
-      ? (ru ? ['<kbd>◀ ▶</kbd> идти', '<kbd>▲</kbd> прыжок', 'тап по станции — дойти', 'тап по постеру — играть'] : ['<kbd>◀ ▶</kbd> walk', '<kbd>▲</kbd> jump', 'tap a station to walk there', 'tap a poster to play'])
-      : (ru ? ['<kbd>← →</kbd> или <kbd>A D</kbd> идти', '<kbd>пробел</kbd> прыжок', 'клик по станции — дойти', 'клик по постеру — играть'] : ['<kbd>← →</kbd> or <kbd>A D</kbd> walk', '<kbd>space</kbd> jump', 'click a station to walk there', 'click a poster to play']);
-    return `<h2>${co ? (ru ? `${esc(co.name)}, добро пожаловать в студию` : `Welcome to the studio, ${esc(co.name)}`) : (ru ? 'Добро пожаловать в студию' : 'Welcome to the studio')}</h2>
-      <p class="kick">${ru ? '7 станций — как я делаю игру от чужого хита до метрик своей' : '7 stations — how I make a game, from someone else’s hit to my own metrics'}</p>
+      ? (ru ? ['<kbd>◀ ▶</kbd> идти', '<kbd>▲</kbd> прыжок', 'тап по постеру — играть'] : ['<kbd>◀ ▶</kbd> walk', '<kbd>▲</kbd> jump', 'tap a poster to play'])
+      : (ru ? ['<kbd>← →</kbd> идти', '<kbd>пробел</kbd> прыжок', 'клик по постеру — играть'] : ['<kbd>← →</kbd> walk', '<kbd>space</kbd> jump', 'click a poster to play']);
+    return `<h2>${co ? (ru ? `${esc(co.name)}, это студия из одного человека` : `${esc(co.name)}, meet a one-person studio`) : (ru ? 'Студия из одного человека' : 'A one-person studio')}</h2>
+      <p class="lead">${ru ? '7 станций — как я делаю игру. Идите вправо.' : '7 stations — how I make a game. Walk right.'}</p>
       <div class="howto">${keys.map((k) => `<span>${k}</span>`).join('')}</div>
-      <p class="mut">${ru ? 'По пути — 8 фактов-монет и 9 достижений. Два факта спрятаны — ищите. В конце — отчёт о прохождении.' : 'Along the way: 8 fact coins and 9 achievements. Two facts are hidden. A run report waits at the end.'}</p>
-      <button type="button" class="next" data-go="0">${ru ? 'Начать: Разбор →' : 'Start: Teardown →'}</button>`;
+      <button type="button" class="next" data-go="0">${ru ? 'Начать →' : 'Start →'}</button>
+      <p class="mut small">${ru ? '8 фактов-монет, два спрятаны. В конце — отчёт о прохождении.' : '8 fact coins, two are hidden. A run report at the end.'}</p>`;
   },
   teardown() {
-    const ru = RU();
-    const pairs = PAIRS.map(([a, b]) => [tdById(a), byId(b)]).filter(([a, b]) => a && b).slice(0, 3);
-    const list = roleId === 'roblox' || roleId === 'gd' ? TEARDOWNS.filter((x) => x.cat === 'Roblox').slice(0, 3) : [];
+    const ru = RU(), [first, ...rest] = pairsFor();
+    const pc = ([a, b]) => card({ href: live(a.url), img: media(a.thumb), title: a.title, sub: ru ? 'разбор' : 'teardown' }) + '<span class="arrow">→</span>' + card({ play: b.id, img: media(b.cover), title: b.title, sub: ru ? 'моя игра · играть' : 'my game · play' });
+    const rob = roleId === 'roblox' || roleId === 'gd' ? TEARDOWNS.filter((x) => x.cat === 'Roblox').slice(0, 3) : [];
     return `<h2>${ru ? 'Сначала — чужая игра' : 'It starts with someone else’s game'}</h2>
-      <p class="kick">${ru ? '400+ разборов игр, ~150 из них — Roblox' : '400+ game teardowns, ~150 of them Roblox'}</p>
-      <p>${ru ? 'Разбираю, что цепляет игрока и где он бросает. Конвейер свой: запись игры → Whisper → OCR → LLM → моя проверка → отчёт.' : 'I take apart what hooks players and where they quit. My own pipeline: gameplay recording → Whisper → OCR → LLM → my review → report.'}</p>
-      <p class="mut">${ru ? 'Пары: слева разбор референса, справа игра, которую я сделал после него.' : 'Pairs: the reference teardown, then the game I built after it.'}</p>
-      <div class="cards">${pairs.map(([a, b]) => card({ href: live(a.url), img: media(a.thumb), title: a.title, sub: ru ? 'разбор' : 'teardown' }) + card({ play: b.id, img: media(b.cover), title: b.title, sub: (ru ? 'моя игра · ' : 'my game · ') + t(b.by === 'team' ? 'team' : 'solo') })).join('')}
-      ${list.map((a) => card({ href: live(a.url), img: media(a.thumb), title: a.title, sub: 'Roblox' })).join('')}</div>`;
+      <p class="lead">${ru ? '400+ разборов: что цепляет и где игрок бросает. Потом делаю свою.' : '400+ teardowns: what hooks players and where they quit. Then I build my own.'}</p>
+      ${first ? `<div class="pair">${pc(first)}</div>` : ''}
+      ${more(`<p>${ru ? 'Конвейер свой: запись игры → Whisper → OCR → LLM → моя проверка. Около 150 разборов — Roblox.' : 'My own pipeline: recording → Whisper → OCR → LLM → my review. About 150 are Roblox.'}</p>
+        ${rest.slice(0, 2).map((p) => `<div class="pair">${pc(p)}</div>`).join('')}
+        ${rob.length ? `<div class="cards">${rob.map((a) => card({ href: live(a.url), img: media(a.thumb), title: a.title, sub: 'Roblox' })).join('')}</div>` : ''}`)}`;
   },
   spec() {
     const ru = RU(), edu = roleId === 'edu';
     const items = edu
       ? (ru ? ['Правило', 'Алгоритм', 'Примеры', 'Типичная ошибка', 'Практика', 'Ответы'] : ['Rule', 'Algorithm', 'Examples', 'Typical mistake', 'Practice', 'Answers'])
-      : (ru ? ['Раунд 90 секунд, до 7 игроков', 'Бросок решает сервер, клиент только показывает', '«Мешок» граней: без серий неудач подряд', 'Что видит игрок на каждой секунде', 'Автотест на каждый пункт'] : ['90-second round, up to 7 players', 'The server decides the roll; the client only shows it', 'A "bag" of dice faces: no long losing streaks', 'What the player sees every second', 'An autotest for every item']);
+      : (ru ? ['Раунд 90 с, до 7 игроков', 'Бросок решает сервер', 'Без длинных серий неудач', 'Игроку понятно каждую секунду', 'Автотест на каждый пункт'] : ['90 s round, up to 7 players', 'The server decides the roll', 'No long losing streaks', 'Clear to the player every second', 'An autotest for every item']);
     return `<h2>${edu ? (ru ? 'Стандарт урока' : 'A lesson standard') : (ru ? 'ТЗ, которое можно проверить' : 'A spec you can check')}</h2>
-      <p class="kick">${edu ? (ru ? 'По нему я собрал ИИ-ассистента подготовки уроков, 6 версий' : 'I built an AI lesson-prep assistant on it, 6 versions') : (ru ? 'Dice & Dash — новое ядро раунда, в работе' : 'Dice & Dash — new round core, in progress')}</p>
-      <div class="spec"><h3>${edu ? (ru ? 'Каждый урок' : 'Every lesson') : (ru ? 'Критерии приёмки' : 'Acceptance criteria')}</h3><ul id="spec-list">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-      <p class="mut">${edu ? (ru ? '6,5 лет учил детей программированию — около 14 000 человеко-занятий. Математическое образование, работал учителем математики.' : '6.5 years teaching kids to code — about 14,000 student-lessons. Math degree, worked as a math teacher.') : (ru ? 'Агенту нельзя сказать «сделай хорошо». Поэтому каждое ТЗ — список, который можно отметить галочками. Пункт 2 пригодится на следующей станции.' : 'You can’t tell an agent “make it good”. So every spec is a list you can tick off. Item 2 matters at the next station.')}</p>`;
+      <p class="lead">${edu ? (ru ? 'По нему я собрал ИИ-ассистента подготовки уроков.' : 'I built an AI lesson-prep assistant on it.') : (ru ? 'Dice & Dash, новое ядро раунда. Пункт 2 пригодится дальше.' : 'Dice & Dash, the new round core. Item 2 matters next.')}</p>
+      <div class="spec"><ul id="spec-list">${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      ${more(edu ? `<p>${ru ? '6,5 лет учил детей программированию — около 14 000 человеко-занятий. Математическое образование, работал учителем математики.' : '6.5 years teaching kids to code — about 14,000 student-lessons. Math degree, worked as a math teacher.'}</p>` : `<p>${ru ? 'Агенту нельзя сказать «сделай хорошо». Каждое ТЗ — список, который можно отметить галочками, и на каждый пункт есть тест.' : 'You can’t tell an agent “make it good”. Every spec is a list you can tick off, with a test per item.'}</p>`)}`;
   },
   agents() {
     const ru = RU(), ok = state.review;
     return `<h2>${ru ? 'Код пишут агенты. Решаю я' : 'Agents write the code. I make the calls'}</h2>
-      <p class="kick">${ru ? '9 месяцев каждый день с Claude Code и Codex' : '9 months of daily work with Claude Code and Codex'}</p>
-      <div class="task"><b>${ru ? 'Мини-игра: код-ревью' : 'Mini-game: code review'}</b>${ru ? 'ТЗ, пункт 2: «бросок решает сервер». Агент прислал код клиента. Нажмите строку, которая нарушает ТЗ.' : 'Spec item 2: “the server decides the roll”. The agent sent client code. Tap the line that breaks the spec.'}</div>
+      <p class="lead">${ru ? 'Найдите строку, которая нарушает пункт 2: «бросок решает сервер».' : 'Find the line that breaks item 2: “the server decides the roll”.'}</p>
       <div class="diff">${DIFF.map((l, i) => `<button type="button" class="dl${ok && l.bug ? ' bug' : ''}" data-dl="${i}"><i>+</i>${esc(l.code)}</button>`).join('')}</div>
-      <p class="verdict" id="verdict">${ok ? (ru ? '<b>Точно.</b> Бросок на клиенте подменит любой читер. Возвращаю агенту:' : '<b>Exactly.</b> Any cheater can fake a client-side roll. Back to the agent:') : `<button type="button" class="linkish" data-reveal>${ru ? 'Показать ответ' : 'Show the answer'}</button>`}</p>
+      <p class="verdict" id="verdict">${ok ? (ru ? '<b>Точно.</b> Бросок на клиенте подменит любой читер.' : '<b>Exactly.</b> Any cheater can fake a client-side roll.') : `<button type="button" class="linkish" data-reveal>${ru ? 'Показать ответ' : 'Show the answer'}</button>`}</p>
       <div class="log" id="log"${ok ? '' : ' hidden'}></div>
-      <p class="mut">${ru ? 'Ставлю задачу мелкими шагами, читаю дифф, гоняю тесты, сверяю вторым агентом. Свои навыки и агенты, MCP к Roblox Studio.' : 'Small steps, I read every diff, run the tests and cross-check with a second agent. Custom skills and agents, MCP into Roblox Studio.'}</p>
-      <div class="row"><a class="btn" href="https://github.com/CondrusArsen/ai-agent-demo" target="_blank" rel="noopener">${ru ? 'ИИ-агент с tool calling и 9 тестами' : 'AI agent with tool calling and 9 tests'} ↗</a></div>`;
+      ${more(`<p>${ru ? '9 месяцев каждый день с Claude Code и Codex: мелкие шаги, читаю каждый дифф, гоняю тесты, второй агент сверяет. Свои навыки и агенты, MCP к Roblox Studio.' : '9 months of daily work with Claude Code and Codex: small steps, I read every diff, run tests, a second agent cross-checks. Custom skills and agents, MCP into Roblox Studio.'}</p>
+        <a class="btn" href="https://github.com/CondrusArsen/ai-agent-demo" target="_blank" rel="noopener">${ru ? 'ИИ-агент с tool calling и 9 тестами' : 'AI agent with tool calling and 9 tests'} ↗</a>`)}`;
   },
   playtest() {
     const ru = RU();
     return `<h2>${ru ? 'Готово — когда проверено' : 'Done means tested'}</h2>
-      <p class="kick">${ru ? 'Каждая сборка — на телефоне и на ПК' : 'Every build — on a phone and on a PC'}</p>
-      <div class="stats"><div class="stat"><b>45</b><span>${ru ? 'веб-игр за 10 дней — конвейер выпуска с коллегой' : 'web games in 10 days — release pipeline with a teammate'}</span></div><div class="stat"><b>30</b><span>${ru ? 'мини-игр в «Глюке» проходит бот-автопилот' : 'mini-games in Glyuk, played by an autopilot QA bot'}</span></div></div>
-      <div class="row"><button type="button" class="next" data-run>${state.tests ? (ru ? '↻ Прогнать ещё раз' : '↻ Run again') : (ru ? '▶ Запустить автотесты' : '▶ Run the autotests')}</button></div>
+      <div class="stats"><div class="stat"><b>45</b><span>${ru ? 'игр за 10 дней с коллегой' : 'games in 10 days with a teammate'}</span></div><div class="stat"><b>30</b><span>${ru ? 'мини-игр проходит бот-тестер' : 'mini-games played by a QA bot'}</span></div></div>
+      <button type="button" class="next" data-run>${state.tests ? (ru ? '↻ Ещё раз' : '↻ Again') : (ru ? '▶ Запустить автотесты' : '▶ Run the autotests')}</button>
       <div class="tests" id="tests"${state.tests ? '' : ' hidden'}></div>
-      <p class="mut">${ru ? 'Чек-лист приёмки, баг-репорт, правка, повторная проверка. Автотесты — Playwright и vitest.' : 'Acceptance checklist, bug report, fix, re-test. Autotests with Playwright and vitest.'}</p>
-      <div class="row"><a class="btn" href="https://github.com/CondrusArsen/playable-ads-demo" target="_blank" rel="noopener">Playable Ads Demo: ${ru ? '3 плейабла под 5 сетей' : '3 playables for 5 ad networks'} ↗</a></div>`;
+      ${more(`<p>${ru ? 'Каждая сборка — на телефоне и на ПК. Чек-лист приёмки, баг-репорт, правка, перепроверка. Playwright и vitest.' : 'Every build on a phone and a PC. Acceptance checklist, bug report, fix, re-test. Playwright and vitest.'}</p>
+        <a class="btn" href="https://github.com/CondrusArsen/playable-ads-demo" target="_blank" rel="noopener">Playable Ads Demo ↗</a>`)}`;
   },
   metrics() {
     const ru = RU(), c = state.choice;
-    const ans = c == null ? '' : (c === 2 ? (ru ? '<b>Мой выбор тоже.</b> ' : '<b>My call too.</b> ') : (ru ? '<b>Я бы начал с другого.</b> ' : '<b>I’d start elsewhere.</b> '))
-      + (ru ? 'D1 2,4% значит: игрок уходит в первой сессии — кнопки и награды это не лечат. Иконка (CTR 1,6%) — отдельная задача: она приводит людей, но не удерживает. Решение — менять ядро; новый прототип уже собран.' : 'D1 of 2.4% means players leave during the first session — buttons and rewards won’t fix that. The icon (1.6% CTR) is a separate problem: it brings people in, it doesn’t keep them. The call: change the core; the new prototype is built.');
-    return `<h2>${ru ? 'Свою игру выпустил — и посмотрел правде в глаза' : 'I shipped my own game and faced the numbers'}</h2>
-      <p class="kick">+1 Knife Size Every Cut · Roblox · ${ru ? 'ноябрь 2026' : 'Nov 2026'}</p>
-      <div class="stats"><div class="stat"><b>2,4%</b><span>D1 retention</span></div><div class="stat"><b>1,6%</b><span>CTR ${ru ? 'иконки' : 'of the icon'}</span></div></div>
-      <div class="task"><b>${ru ? 'Мини-игра: вы продюсер' : 'Mini-game: you’re the producer'}</b>${ru ? 'Что делаем с игрой?' : 'What do we do with the game?'}</div>
+    const ans = c == null ? '' : c === 2
+      ? (ru ? '<b>Мой выбор тоже.</b> Игрок уходит в первой сессии — это лечится ядром, а не кнопками. Новый прототип уже собран.' : '<b>My call too.</b> Players leave in the first session — that’s fixed by the core, not buttons. The new prototype is built.')
+      : (ru ? '<b>Я выбрал ядро.</b> Игрок уходит в первой сессии — кнопки и награды это не лечат. Иконка — отдельная задача.' : '<b>I chose the core.</b> Players leave in the first session — buttons and rewards won’t fix it. The icon is a separate task.');
+    return `<h2>${ru ? 'Своя игра — и честные цифры' : 'My own game, honest numbers'}</h2>
+      <div class="stats"><div class="stat"><b>2,4%</b><span>D1 · Roblox</span></div><div class="stat"><b>1,6%</b><span>CTR ${ru ? 'иконки' : 'icon'}</span></div></div>
+      <p class="lead">${ru ? 'Вы продюсер. Что делаем?' : 'You’re the producer. What now?'}</p>
       <div class="quiz">${QUIZ[lang].map((o, i) => `<button type="button" class="qo${c === i ? ' on' : ''}${c != null && i === 2 ? ' best' : ''}" data-q="${i}">${esc(o)}</button>`).join('')}</div>
       ${ans ? `<p class="verdict">${ans}</p>` : ''}
-      <div class="row"><a class="btn" href="https://www.roblox.com/games/102709455340707" target="_blank" rel="noopener">${ru ? 'Игра в Roblox' : 'Play on Roblox'} ↗</a>
-      <a class="btn" href="https://www.roblox.com/games/134519178428493" target="_blank" rel="noopener">Fish &amp; Survive: Zombie Lake · ${ru ? 'совместный' : 'co-dev'} ↗</a></div>`;
+      ${more(`<p>+1 Knife Size Every Cut, ${ru ? 'ноябрь 2026.' : 'Nov 2026.'}</p><div class="row"><a class="btn" href="https://www.roblox.com/games/102709455340707" target="_blank" rel="noopener">${ru ? 'Игра в Roblox' : 'On Roblox'} ↗</a>
+        <a class="btn" href="https://www.roblox.com/games/134519178428493" target="_blank" rel="noopener">Zombie Lake · ${ru ? 'совместный' : 'co-dev'} ↗</a></div>`)}`;
   },
   arcade() {
     const ru = RU();
-    const head = co ? (ru ? `Подобрал для ${esc(co.name)}` : `Picked for ${esc(co.name)}`) : (ru ? 'Вставьте картридж' : 'Insert a cartridge');
-    return `<h2>${head}</h2>
-      <p class="kick">${ru ? '80+ веб-игр и прототипов: 40+ сделал сам, остальные — с коллегой' : '80+ web games and prototypes: 40+ solo, the rest with a teammate'}</p>
-      <div class="cards">${picks.map((gm) => card({ play: gm.id, img: media(gm.cover), title: gm.title, sub: `${t('play')} · ${t(gm.by === 'team' ? 'team' : 'solo')}` })).join('')}</div>
-      <div class="row"><a class="btn" href="${esc(live('list/'))}" target="_blank" rel="noopener">${t('more')}</a></div>`;
+    return `<h2>${co ? (ru ? `Подобрал для ${esc(co.name)}` : `Picked for ${esc(co.name)}`) : (ru ? 'Вставьте картридж' : 'Insert a cartridge')}</h2>
+      <p class="lead">${ru ? 'Играются прямо здесь. Постеры на стенах — тоже.' : 'Playable right here. So are the wall posters.'}</p>
+      <div class="cards">${picks.map((gm) => card({ play: gm.id, img: media(gm.cover), title: gm.title, sub: t(gm.by === 'team' ? 'team' : 'solo') })).join('')}</div>
+      ${more(`<p>${ru ? '80+ веб-игр и прототипов: 40+ сделал сам, остальные — с коллегой.' : '80+ web games and prototypes: 40+ solo, the rest with a teammate.'}</p><a class="btn" href="${esc(live('list/'))}" target="_blank" rel="noopener">${t('more')}</a>`)}`;
   },
   hire() {
     const ru = RU(), other = Object.entries(ROLES).filter(([k]) => k !== roleId);
-    const verdict = got === 8 ? (ru ? 'Все факты собраны — вы читаете внимательно. Я так же работаю с ТЗ.' : 'All facts found — you read carefully. That’s how I treat a spec.')
-      : got >= 6 ? (ru ? `Осталось ${8 - got} — спрятанное достают прыжком и… вниманием к коту.` : `${8 - got} left — try jumping, and pay attention to the cat.`)
-      : (ru ? 'Самое интересное всё равно в разговоре.' : 'The best part is still the conversation.');
-    return `<h2>${co ? (ru ? `${esc(co.name)}, давайте поговорим` : `${esc(co.name)}, let’s talk`) : (ru ? 'Нанять студию из одного человека' : 'Hire a one-person studio')}</h2>
-      <div class="report"><h3>${ru ? 'Отчёт о прохождении' : 'Run report'}</h3>
-        <div class="rep"><div><b>${fmt(elapsed())}</b><span>${ru ? 'время' : 'time'}</span></div><div><b>${got}/8</b><span>${ru ? 'фактов' : 'facts'}</span></div><div><b>${played.size}</b><span>${ru ? 'игр сыграно' : 'games played'}</span></div><div><b>${ach.size}/${ACH.length}</b><span>${ru ? 'достижений' : 'achievements'}</span></div></div>
-        <ul class="badges">${ACH.map((a) => `<li class="${ach.has(a.id) ? 'on' : ''}" title="${esc(L(a.d))}"><b>★</b>${esc(L(a))}</li>`).join('')}</ul>
-        <p class="verdict">${verdict}</p></div>
-      <p class="kick">${ru ? 'Удалённо, Гомель или Минск · самозанятый или договор' : 'Remote (Belarus, UTC+3) · contractor or employee'}</p>
+    const verdict = got === 8 ? (ru ? 'Все факты собраны — вы читаете внимательно.' : 'All facts found — you read carefully.')
+      : got >= 6 ? (ru ? `Осталось ${8 - got}: попробуйте прыжок и… кота.` : `${8 - got} left: try jumping, and the cat.`) : '';
+    return `<h2>${co ? (ru ? `${esc(co.name)}, давайте поговорим` : `${esc(co.name)}, let’s talk`) : (ru ? 'Давайте поговорим' : 'Let’s talk')}</h2>
       <div class="hire">
-        <a href="${esc(cvUrl())}" target="_blank" rel="noopener"><span>${ru ? 'Резюме' : 'CV'}: ${esc(L(role))}</span><b>PDF ↓</b></a>
+        <a class="main" href="${esc(cvUrl())}" target="_blank" rel="noopener"><span>${ru ? 'Резюме' : 'CV'} · ${esc(L(role))}</span><b>PDF ↓</b></a>
         <a href="https://t.me/qintin" target="_blank" rel="noopener"><span>Telegram</span><b>@qintin</b></a>
         <a href="mailto:arsen123593@gmail.com"><span>Email</span><b>arsen123593@gmail.com</b></a>
-        <a href="https://www.linkedin.com/in/arseni-atrokhov/" target="_blank" rel="noopener"><span>LinkedIn</span><b>arseni-atrokhov</b></a>
-        <a href="https://github.com/CondrusArsen" target="_blank" rel="noopener"><span>GitHub</span><b>CondrusArsen</b></a>
       </div>
-      <p class="mut">${ru ? 'Другие резюме:' : 'Other CVs:'} ${other.map(([, r]) => `<a href="${esc(media(r.cv[lang] || r.cv.ru))}" target="_blank" rel="noopener">${esc(L(r))}</a>`).join(' · ')}</p>
-      <p class="mut">${ru ? 'Английский — чтение и переписка, созвоны — на русском.' : 'English: reading and writing; calls in Russian.'}</p>`;
+      <div class="report">
+        <div class="rep"><div><b>${fmt(elapsed())}</b><span>${ru ? 'время' : 'time'}</span></div><div><b>${got}/8</b><span>${ru ? 'фактов' : 'facts'}</span></div><div><b>${played.size}</b><span>${ru ? 'игр' : 'games'}</span></div><div><b>${ach.size}/${ACH.length}</b><span>${ru ? 'достижений' : 'badges'}</span></div></div>
+        <ul class="badges">${ACH.map((a) => `<li class="${ach.has(a.id) ? 'on' : ''}" title="${esc(L(a.d))}"><b>★</b>${esc(L(a))}</li>`).join('')}</ul>
+        ${verdict ? `<p class="verdict">${verdict}</p>` : ''}</div>
+      ${more(`<div class="hire"><a href="https://www.linkedin.com/in/arseni-atrokhov/" target="_blank" rel="noopener"><span>LinkedIn</span><b>arseni-atrokhov</b></a><a href="https://github.com/CondrusArsen" target="_blank" rel="noopener"><span>GitHub</span><b>CondrusArsen</b></a></div>
+        <p>${ru ? 'Удалённо, Гомель или Минск. Английский — чтение и переписка, созвоны — на русском.' : 'Remote (Belarus, UTC+3). English: reading and writing; calls in Russian.'}</p>
+        <p class="mut">${ru ? 'Другие резюме:' : 'Other CVs:'} ${other.map(([, r]) => `<a href="${esc(media(r.cv[lang] || r.cv.ru))}" target="_blank" rel="noopener">${esc(L(r))}</a>`).join(' · ')}</p>`)}`;
   },
 };
 
-function renderPanel(fresh = false) {
-  const id = cur < 0 ? 'intro' : ST[cur].id;
-  const next = cur >= 0 && cur < ST.length - 1 ? `<button type="button" class="next" data-go="${cur + 1}">${esc(L(ST[cur + 1]))} →</button>` : '';
-  $('panel').innerHTML = PANELS[id]() + next;
-  if (fresh) $('panel').scrollTop = 0;
-  if (id === 'spec') document.querySelectorAll('#spec-list li').forEach((n, i) => setTimeout(() => { n.classList.add('ok'); if (fresh) SFX.tick(); }, fresh ? 300 + i * 320 : 0));
+let swapT = 0;
+function afterPanel(id, fresh) {
+  if (id === 'spec') document.querySelectorAll('#spec-list li').forEach((n, i) => setTimeout(() => { n.classList.add('ok'); if (fresh) SFX.tick(); }, fresh ? 650 + i * 300 : 0));
   if (id === 'agents' && state.review) typeLines($('log'), LOG[lang], false);
   if (id === 'playtest' && state.tests) typeLines($('tests'), TESTS[lang], false);
 }
+function renderPanel(fresh = false) {
+  const id = cur < 0 ? 'intro' : ST[cur].id;
+  const html = head() + PANELS[id]();
+  const box = $('panel-in');
+  $('panel').classList.remove('dim'); dimmed = false;
+  clearTimeout(swapT);
+  if (!fresh || RM) { box.innerHTML = html; afterPanel(id, false); return; }
+  box.classList.remove('in'); box.classList.add('out');
+  swapT = setTimeout(() => {
+    box.innerHTML = html; $('panel').scrollTop = 0;
+    box.classList.remove('out'); void box.offsetWidth; box.classList.add('in');
+    afterPanel(id, true);
+  }, 220);
+}
+
 function typeLines(box, lines, anim) {
   box.hidden = false; box.innerHTML = '';
   let i = 0;
