@@ -21,7 +21,7 @@
       <div class="marquee"><span data-t="marquee">Студия из одного человека</span></div>
       <div class="crt">
         <p id="p2" class="p2" hidden></p>
-        <canvas id="hero-big" width="24" height="32" aria-hidden="true"></canvas>
+        <canvas id="hero-big" width="14" height="18" aria-hidden="true"></canvas>
         <h1 id="t-title"><span class="nm" data-t="name">Арсений Атрохов</span><span id="role-line" class="role" data-t="roleDefault">геймдизайнер и ИИ-прототипист</span></h1>
         <p class="pitch" id="pitch" data-t="pitch">Придумываю игры и собираю их с ИИ-агентами. Дизайн, ТЗ и приёмка — мои, код пишут агенты.</p>
         <p id="for-note" class="for-note" hidden></p>
@@ -31,6 +31,7 @@
           <button id="q-games" class="btn" type="button" data-t="games">Сразу к играм</button>
           <button id="q-hire" class="btn" type="button" data-t="contact">Связаться</button>
         </div>
+        <p class="inside" data-t="inside">Внутри: 7 станций · 8 фактов · 9 достижений · игры прямо на сайте</p>
         <p class="coins"><span data-t="coin1">80+ веб-игр</span> · <span data-t="coin2">3 игры в Roblox</span> · <span data-t="coin3">400+ разборов</span></p>
       </div>
       <div class="lang"><button id="lang" type="button">EN</button></div>
@@ -45,19 +46,18 @@
       <a id="hud-cv" class="hud-cv" href="#" target="_blank" rel="noopener" data-t="cvShort">CV</a>
     </nav>
     <div id="world" class="world">
-      <div id="track" class="track">
-        <div id="floor" class="floor"></div>
-        <canvas id="hero" width="24" height="32" aria-hidden="true"></canvas>
-        <div id="bubble" class="bubble" hidden></div>
-      </div>
+      <canvas id="cv" role="img" aria-label="Пиксельная студия: персонаж идёт мимо 7 станций"></canvas>
+      <div class="ovl"><span id="st-coins" class="chip">★ 0/8</span><span id="st-time" class="chip">0:00</span><button id="snd" class="chip" type="button" aria-label="Звук вкл/выкл">♪</button></div>
+      <div id="toasts" class="toasts" aria-live="polite"></div>
+      <div class="pad" aria-hidden="true"><button type="button" id="b-l">◀</button><button type="button" id="b-r">▶</button><button type="button" id="b-j">▲</button></div>
     </div>
     <article id="panel" class="panel" aria-live="polite"></article>
-    <p class="hint" data-t="hint">← → или нажмите на станцию</p>
   </section>
 
   <!-- Игра поверх -->
   <dialog id="play" class="play">
-    <div class="play-bar"><b id="play-title"></b><span id="play-by" class="tag"></span><button id="play-close" type="button" aria-label="Закрыть">✕</button></div>
+    <div class="play-bar"><b id="play-title"></b><span id="play-by" class="tag"></span><a id="play-new" class="play-new" href="#" target="_blank" rel="noopener">↗</a><button id="play-close" type="button" aria-label="Закрыть">✕</button></div>
+    <p id="play-load" class="play-load">…</p>
     <iframe id="play-frame" title="Игра" allow="autoplay; fullscreen; gamepad" loading="lazy"></iframe>
   </dialog>
 </main>
