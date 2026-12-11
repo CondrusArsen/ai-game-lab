@@ -55,7 +55,7 @@ const APPS = {
   games: { w: 980, h: 640, html: gamesHtml },
   build: { w: 940, h: 620, html: buildHtml },
   td: { w: 920, h: 600, html: tdHtml },
-  chat: { w: 400, h: 540, html: chatHtml, after: chatAfter },
+  chat: { w: 390, h: 470, html: chatHtml, after: chatAfter },
   cv: { w: 860, h: 660, html: cvHtml },
   about: { w: 560, h: 640, html: aboutHtml },
   studio: { w: 1020, h: 640, html: () => `<iframe src="../studio/?lang=${lang}${forKey ? '&for=' + encodeURIComponent(forKey) : ''}" title="Studio" style="width:100%;height:100%;border:0;display:block" allow="autoplay"></iframe>` },
@@ -67,7 +67,7 @@ const wins = new Map();
 let zTop = 10, cascade = 0;
 function deskArea(forId) {
   const W = innerWidth, H = innerHeight - 34;
-  let left = W > 1180 ? 370 : 20, right = W > 1000 ? 120 : 20;
+  let left = W > 1180 ? 370 : 20, right = W > 1000 ? 140 : 20;
   const c = wins.get('chat');
   if (forId !== 'chat' && c && !c.el.hidden && !PHONE.matches) { right = W - c.el.offsetLeft + 14; if (W - left - right < 760) left = 20; }
   return { x: left, y: 12, w: W - left - right, h: H - 110 };
@@ -171,7 +171,7 @@ const tz = { timeZone: 'Europe/Minsk' };
 function tick() {
   const d = new Date(), loc = lang === 'ru' ? 'ru-RU' : 'en-GB';
   const hm = d.toLocaleTimeString(loc, { ...tz, hour: '2-digit', minute: '2-digit' });
-  $('lk-clock').textContent = hm; $('clock').textContent = hm;
+  $('lk-clock').textContent = hm; $('clock').textContent = hm; if ($('sb-clock')) $('sb-clock').textContent = hm;
   $('lk-date').textContent = d.toLocaleDateString(loc, { ...tz, weekday: 'long', day: 'numeric', month: 'long' }) + (lang === 'ru' ? ' · Гомель' : ' · Gomel');
 }
 function lockText() {
@@ -212,7 +212,7 @@ function showBanner() {
   b.innerHTML = `<img src="${ic('chat')}" alt=""><span><b>${esc(t('apps').chat)}</b><span>${esc(msg)}</span></span>`;
   b.hidden = false;
   b.onclick = () => { b.hidden = true; openApp('chat', b); };
-  setTimeout(() => { b.hidden = true; }, 7000);
+  setTimeout(() => { b.hidden = true; }, 3200);
 }
 
 // ---------- рабочий стол ----------
@@ -221,7 +221,7 @@ function deskHtml() {
     <section class="wd glass w-me"><img src="${media(ME.photo)}" alt="" width="64" height="64"><div><b>${esc(L(ME.name))}</b><small>${esc(co ? roleName() : L(ME.title))}</small></div>
       <p>${esc(L(ME.pitch))}</p>
       <div class="row"><button class="btn gold" data-open="chat">${esc(t('write'))}</button><button class="btn glass-btn" data-open="cv">${esc(t('cv'))}</button></div></section>
-    <section class="wd glass w-facts"><p class="wd-k">${esc(t('facts'))}</p><div class="facts">${FACTS.map((f) => `<div class="fact"><b>${esc(L(f.n))}</b><span>${esc(L(f))}</span></div>`).join('')}</div></section>
+    <section class="wd glass w-facts"><p class="wd-k">${esc(t('facts'))}</p><div class="facts">${[FACTS[0], FACTS[2], FACTS[1]].map((f) => `<div class="fact"><b>${esc(L(f.n))}</b><span>${esc(L(f))}</span></div>`).join('')}</div></section>
     <button class="wd glass w-now" data-open="games" data-flag="glyuk" type="button"><img src="${media(FLAG[0].img)}" alt="${esc(L(FLAG[0].t))}"><p class="wd-k">▶ ${lang === 'ru' ? 'Сыграйте прямо здесь' : 'Play it right here'}</p><em class="btn gold">▶</em></button>`;
   const desk = PHONE.matches ? ['games', 'build', 'td', 'chat', 'cv', 'about', 'studio', 'folder'] : ['folder', 'cv', 'studio'];
   $('icons').innerHTML = desk.map((id) => {
@@ -281,7 +281,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   if (el.hasAttribute('data-run')) { runTests(win); return; }
-  if (el.dataset.quiz) { b.quiz = +el.dataset.quiz; if (QUIZ.ru[b.quiz][2]) done(4); render('build'); if (b.done.size === 5) { const st = win.querySelector('.stage2'); confetti(st); setTimeout(() => st.querySelector('.final')?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }), 350); } return; }
+  if (el.dataset.quiz) { b.quiz = +el.dataset.quiz; if (QUIZ.ru[b.quiz][2]) done(4); render('build'); if (b.done.size === 5) { const st = win.querySelector('.stage2'); st.querySelector('.final')?.scrollIntoView({ behavior: 'auto', block: 'center' }); setTimeout(() => confetti(st), 250); } return; }
   if (el.hasAttribute('data-next')) { b.cur = Math.min(4, b.cur + 1); render('build'); win.querySelector('.stage2').scrollTop = 0; return; }
   // Разборы
   if (el.dataset.cat) { S.td.cat = el.dataset.cat; render('td'); return; }
@@ -369,11 +369,13 @@ function runTests(win) {
 function confetti(box) {
   if (!box || RM) return;
   const c = document.createElement('div'); c.className = 'confetti';
+  const m = box.querySelector('.final .medal'), br = box.getBoundingClientRect(), mr = m ? m.getBoundingClientRect() : br;
+  const ox = mr.left - br.left + mr.width / 2, oy = mr.top - br.top + box.scrollTop + mr.height / 2;
   const cols = ['#ffd23f', '#8b6cff', '#5ee6a0', '#7fe7ff', '#ff7a8a'];
-  c.innerHTML = Array.from({ length: 60 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * 0.5}s;animation-duration:${1.2 + Math.random()}s"></i>`).join('');
-  box.appendChild(c); setTimeout(() => c.remove(), 2600);
+  c.style.height = box.scrollHeight + 'px';
+  c.innerHTML = Array.from({ length: 70 }, (_, i) => { const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220; return `<i style="--ox:${ox}px;--oy:${oy}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 60}px;--r:${Math.random() * 720 - 360}deg;background:${cols[i % 5]};animation-delay:${Math.random() * 0.15}s"></i>`; }).join('');
+  box.appendChild(c); setTimeout(() => c.remove(), 1600);
 }
-
 // ---------- Разборы ----------
 function tdHtml() {
   const cats = Object.keys(TD_CAT).filter((c) => TEARDOWNS.some((x) => x.cat === c));
@@ -382,7 +384,7 @@ function tdHtml() {
   return `<div class="lib"><nav class="cats">${cats.map((c) => `<button class="${c === S.td.cat ? 'on' : ''}" data-cat="${esc(c)}" type="button">${esc(catName(c))}<span>${TEARDOWNS.filter((x) => x.cat === c).length}</span></button>`).join('')}</nav>
     <div class="libg" style="position:relative"><h2 class="h2">${esc(catName(S.td.cat))}</h2><p class="lead">${esc(t('tdLead'))}</p>
       <div class="books rise">${list.map((d) => `<button class="book" data-book="${esc(d.id)}" type="button"><div class="cv"><img src="${esc(media(d.thumb))}" alt="" loading="lazy"></div><b>${esc(d.title)}</b></button>`).join('')}</div>
-      ${open ? `<div class="sheet" data-sheet><div class="sheet-in"><img src="${esc(media(open.thumb))}" alt=""><div><span class="tag">${esc(catName(open.cat))}</span><h3 class="h2" style="margin-top:8px">${esc(open.title)}</h3><p>${esc(short(open.sub, 260))}</p>
+      ${open ? `<div class="sheet" data-sheet><div class="sheet-in"><img src="${esc(media(open.thumb))}" alt=""><div><span class="tag">${esc(catName(open.cat))}</span>${lang === 'ru' ? ' <span class="tag">описание на английском</span>' : ''}<h3 class="h2" style="margin-top:8px">${esc(open.title)}</h3><p>${esc(short(open.sub, 260))}</p>
         <a class="btn gold" href="${esc(live(open.url))}" target="_blank" rel="noopener">${esc(t('tdOpen'))} ↗</a> <button class="btn glass-btn" data-tdclose type="button">${esc(t('back'))}</button></div></div></div>` : ''}</div></div>`;
 }
 
@@ -394,7 +396,7 @@ function chatHtml() {
 function chatAfter() {
   showReplies();
   scrollChat();
-  if (!S.chat.started) { S.chat.started = true; go(co ? 'hiFor' : 'hi'); }
+  if (!S.chat.started) { S.chat.started = true; go(co ? 'hiFor' : 'hi').then(() => push(`<button class="mcard" data-open="games" data-flag="glyuk" type="button"><img src="${media(FLAG[0].img)}" alt="" style="width:64px;height:44px;object-fit:cover;border-radius:8px"><span><b>${esc(L(FLAG[0].t))}</b><small>${lang === 'ru' ? 'играется прямо здесь' : 'playable right here'}</small></span><em>▶ ${esc(t('play'))}</em></button>`)); }
 }
 const scrollChat = () => { const m = $('msgs'); if (m) m.scrollTop = m.scrollHeight; };
 function push(html) { S.chat.items.push(html); const m = $('msgs'); if (m) { m.insertAdjacentHTML('beforeend', html); scrollChat(); } }
@@ -473,6 +475,7 @@ function setLang(l) { lang = l; lockText(); deskHtml(); wins.forEach((w) => { w.
 $('lang').onclick = $('lk-lang').onclick = () => setLang(lang === 'ru' ? 'en' : 'ru');
 $('bar-cv').onclick = (e) => openApp('cv', e.currentTarget, { rerender: true });
 PHONE.addEventListener('change', () => { deskHtml(); });
+document.body.insertAdjacentHTML('afterbegin', '<div class="sbar" aria-hidden="true"><span id="sb-clock"></span><i>●●● 5G ▮</i></div>');
 lockText(); deskHtml(); setInterval(tick, 15000);
 window.__desk = { S, openApp, wins };
 
