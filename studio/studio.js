@@ -72,7 +72,9 @@ const ST = [
 const hot = { build: 'agents' }[role.focus] || role.focus;
 
 const all = [...GAMES, ...VAULT];
-const byId = (id) => all.find((g) => g.id === id);
+// Deep Contract делали с коллегой (README репозитория), в data.js он помечен как «me»
+const TEAM_FIX = new Set(['deep-contract']);
+const byId = (id) => { const g = all.find((x) => x.id === id); return g && TEAM_FIX.has(id) ? { ...g, by: 'team' } : g; };
 const picks = (co?.games || role.games).map(byId).filter(Boolean).slice(0, 6);
 const cvUrl = media(role.cv[lang] || role.cv.ru);
 
