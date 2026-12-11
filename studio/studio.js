@@ -66,6 +66,16 @@ const picks = (co?.games || role.games).map(byId).filter(Boolean).slice(0, 6);
 const cvUrl = () => media(role.cv[lang] || role.cv.ru);
 const PAIRS = [['digit-dash-reference', 'digit-dash'], ['sticky-blob-descent-reference', 'sticky-blob'], ['brambleforge-reference', 'brambleforge'], ['mishmash-run-reference', 'mishmash-run'], ['sugar-siege-reference', 'sugar-siege'], ['drill-core', 'deep-contract']];
 const tdById = (id) => TEARDOWNS.find((x) => x.id === id);
+const TD_CAT = { Roblox: { ru: 'Roblox', en: 'Roblox' }, 'Reference games': { ru: 'референс', en: 'reference' }, 'Action & shooters': { ru: 'экшен', en: 'action' }, 'Strategy & sim': { ru: 'стратегия', en: 'strategy' }, 'Puzzle & word': { ru: 'головоломка', en: 'puzzle' }, 'Idle & casual': { ru: 'казуал', en: 'casual' }, 'RPG, roguelike & adventure': { ru: 'RPG', en: 'RPG' }, 'Experiments & spaces': { ru: 'эксперимент', en: 'experiment' } };
+const ROLE_TD = { proto: ['Idle & casual', 'Reference games'], gd: ['Roblox', 'Puzzle & word'], roblox: ['Roblox'], ai: ['Roblox', 'Idle & casual'], qa: ['Roblox', 'Action & shooters'], edu: ['Puzzle & word', 'Roblox'] };
+// три разбора под компанию/роль: по одному из каждой категории по кругу
+function tdPicks() {
+  const cats = co?.td || ROLE_TD[roleId] || ['Roblox'];
+  const pools = cats.map((c) => TEARDOWNS.filter((x) => x.cat === c && !/-reference$/.test(x.id)));
+  const out = [];
+  for (let i = 0; out.length < 3 && i < 9; i++) { const p = pools[i % pools.length]; const d = p[Math.floor(i / pools.length)]; if (d && !out.includes(d)) out.push(d); }
+  return out;
+}
 
 const FACTS = [
   { ru: '80+ веб-игр и прототипов, 40+ из них — сам', en: '80+ web games and prototypes, 40+ of them solo' },
@@ -163,7 +173,7 @@ let cur = -1, moved = false, time = 0, camX = 0, door = 0, doorOpen = false, cat
 let settle = 0, dimmed = false;
 let started = false, t0 = 0, stopAt = 0, got = 0, bubble = null, running = false, last = 0, lastSec = -1;
 const seen = new Set(), ach = new Set(), played = new Set(), parts = [];
-const state = { review: false, choice: null, tests: false };
+const state = { review: false, choice: null, tests: false, td: null };
 
 const cv = $('cv'), g = cv.getContext('2d');
 let dpr = 1, u = 2, cssW = 0, cssH = 0, visH = 160, viewW = 300;
@@ -565,15 +575,16 @@ const PANELS = {
       <p class="mut small">${ru ? '8 фактов-монет, два спрятаны. В конце — отчёт о прохождении.' : '8 fact coins, two are hidden. A run report at the end.'}</p>`;
   },
   teardown() {
-    const ru = RU(), [first, ...rest] = pairsFor();
-    const pc = ([a, b]) => card({ href: live(a.url), img: media(a.thumb), title: a.title, sub: ru ? 'разбор' : 'teardown' }) + '<span class="arrow">→</span>' + card({ play: b.id, img: media(b.cover), title: b.title, sub: ru ? 'моя игра · играть' : 'my game · play' });
-    const rob = roleId === 'roblox' || roleId === 'gd' ? TEARDOWNS.filter((x) => x.cat === 'Roblox').slice(0, 3) : [];
+    const ru = RU(), list = tdPicks(), [pair] = pairsFor(), sel = list.find((d) => d.id === state.td);
+    const view = sel ? `<div class="tdview"><img src="${esc(media(sel.thumb))}" alt=""><div><b>${esc(sel.title)}</b><p>${esc(sel.sub.length > 190 ? sel.sub.slice(0, 190).replace(/\s+\S*$/, '') + '…' : sel.sub)}</p>
+      <a class="next" href="${esc(live(sel.url))}" target="_blank" rel="noopener">${ru ? 'Открыть полный разбор ↗' : 'Open the full teardown ↗'}</a>${ru ? '<span class="mut small"> на английском</span>' : ''}</div></div>` : '';
     return `<h2>${ru ? 'Сначала — чужая игра' : 'It starts with someone else’s game'}</h2>
-      <p class="lead">${ru ? '400+ разборов: что цепляет и где игрок бросает. Потом делаю свою.' : '400+ teardowns: what hooks players and where they quit. Then I build my own.'}</p>
-      ${first ? `<div class="pair">${pc(first)}</div>` : ''}
+      <p class="lead">${ru ? '400+ разборов: что цепляет игрока и где он бросает. Нажмите на любой.' : '400+ teardowns: what hooks players and where they quit. Tap one.'}</p>
+      <div class="cards">${list.map((d) => `<button type="button" class="card${d === sel ? ' sel' : ''}" data-td="${esc(d.id)}"><img src="${esc(media(d.thumb))}" alt="" loading="lazy"><span>${esc(d.title)}<em>${ru ? 'разбор' : 'teardown'} · ${esc(TD_CAT[d.cat]?.[lang] || d.cat)}</em></span></button>`).join('')}</div>
+      ${view}
       ${more(`<p>${ru ? 'Конвейер свой: запись игры → Whisper → OCR → LLM → моя проверка. Около 150 разборов — Roblox.' : 'My own pipeline: recording → Whisper → OCR → LLM → my review. About 150 are Roblox.'}</p>
-        ${rest.slice(0, 2).map((p) => `<div class="pair">${pc(p)}</div>`).join('')}
-        ${rob.length ? `<div class="cards">${rob.map((a) => card({ href: live(a.url), img: media(a.thumb), title: a.title, sub: 'Roblox' })).join('')}</div>` : ''}`)}`;
+        ${pair ? `<p>${ru ? 'Из разбора — в свою игру:' : 'From a teardown to my own game:'} <a href="${esc(live(pair[0].url))}" target="_blank" rel="noopener">${esc(pair[0].title)}</a> → <button type="button" class="linkish" data-play="${esc(pair[1].id)}">${esc(pair[1].title)}</button></p>` : ''}
+        <a class="btn" href="${esc(live('list/'))}" target="_blank" rel="noopener">${ru ? 'Все разборы' : 'All teardowns'} ↗</a>`)}`;
   },
   spec() {
     const ru = RU(), edu = roleId === 'edu';
@@ -698,8 +709,9 @@ $('play-frame').addEventListener('load', () => { if ($('play-frame').src !== 'ab
 $('play').addEventListener('close', () => { $('play-frame').src = 'about:blank'; });
 
 document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-play],[data-go],[data-dl],[data-q],[data-run],[data-reveal],#map button');
+  const el = e.target.closest('[data-td],[data-play],[data-go],[data-dl],[data-q],[data-run],[data-reveal],#map button');
   if (!el) return;
+  if (el.dataset.td) { state.td = state.td === el.dataset.td ? null : el.dataset.td; SFX.tick(); renderPanel(); document.querySelector('.tdview')?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'nearest' }); return; }
   if (el.dataset.play) return openGame(el.dataset.play);
   if (el.dataset.go != null) return walkTo(+el.dataset.go);
   if (el.dataset.i != null) return walkTo(+el.dataset.i);

@@ -103,6 +103,12 @@ h1 .role{display:block;margin-top:8px;font:600 15px/1.3 Int,sans-serif;color:var
 .more[open] .more-in{animation:rise .4s cubic-bezier(.2,.75,.25,1) both}
 .more-in p{color:var(--mut);font-size:14px}
 .hire a.main{border-color:var(--a)}
+.card.sel{border-color:var(--a);box-shadow:0 0 0 2px rgba(255,210,63,.25)}
+.tdview{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:14px;align-items:start;background:#0b0916;border:1px solid #3b3166;border-radius:12px;padding:12px;margin:0 0 6px;animation:rise .45s cubic-bezier(.2,.75,.25,1) both}
+.tdview img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.tdview b{font:800 15px Unb,sans-serif}
+.tdview p{color:var(--mut);font-size:14px;margin:6px 0 10px}
+@media (max-width:600px){.tdview{grid-template-columns:1fr}}
 .panel h2{margin:0 0 6px;font:800 19px/1.25 Unb,sans-serif}
 .panel .kick{margin:0 0 10px;color:var(--a);font-size:13px;font-weight:600}
 .panel p{margin:0 0 10px;color:var(--ink)}

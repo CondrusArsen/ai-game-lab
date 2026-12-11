@@ -1,5 +1,6 @@
 // Персональные ссылки: ?for=<ключ>. Неизвестный ключ тоже работает: ?for=Acme&role=gd → «Игрок 2: Acme».
 // role: proto | gd | roblox | ai | qa | edu. games — id из arcade/data.js, по порядку показа.
+// td — категории разборов (cat в TEARDOWNS) для станции «Разбор»; иначе берутся из роли.
 export const ROLES = {
   proto: {
     ru: 'ИИ-прототипист игр', en: 'AI game prototyper',
