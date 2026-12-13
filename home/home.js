@@ -48,7 +48,7 @@ const ROLES = [
     p: ['Математик по образованию: 400+ разборов игр, аналитика экономики живой Roblox-игры, своя игра с решением по метрикам.', 'Math graduate: 400+ game teardowns, economy analysis of a live Roblox game, my own game with a metrics-driven pivot.'] },
   { id: 'roblox', ru: 'Roblox', en: 'Roblox', cv: 'V4', cvEn: 'V1', order: ['knife', 'dice', 'lake', 'featurepack', 'teardowns', 'catalog'],
     h: ['Собираю и выпускаю Roblox-игры с ИИ-агентами', 'I build and ship Roblox games with AI agents'],
-    p: ['3 Roblox-игры, ≈150 разборов Roblox-игр, MCP к Roblox Studio. Каждую сборку проверяю в Studio на телефоне и ПК.', '3 Roblox games, ~150 Roblox teardowns, an MCP bridge to Roblox Studio. I check every build in Studio on phone and PC.'] },
+    p: ['4 Roblox-игры, ≈150 разборов Roblox-игр, MCP к Roblox Studio. Каждую сборку проверяю в Studio на телефоне и ПК.', '4 Roblox games, ~150 Roblox teardowns, an MCP bridge to Roblox Studio. I check every build in Studio on phone and PC.'] },
   { id: 'ai', ru: 'AI-разработчик', en: 'AI developer', cv: 'V5', cvEn: 'V1', order: ['agent', 'tpipe', 'catalog', 'schoolbot', 'glyuk', 'playable'],
     h: ['Довожу идеи до работающих инструментов с Claude Code и Codex', 'I turn ideas into working tools with Claude Code and Codex'],
     p: ['Telegram-агент с tool calling, конвейер разбора видео (Whisper, OCR, LLM), боты, 80+ игр тем же способом. Качество проверяю измеримо.', 'A Telegram agent with tool calling, a video-teardown pipeline (Whisper, OCR, LLM), bots and 80+ games built the same way. I measure quality.'] },

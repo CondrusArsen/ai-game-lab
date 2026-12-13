@@ -1,8 +1,14 @@
 // Персональные ссылки: ?for=<код>. Коды и названия компаний в репозитории не хранятся —
 // здесь только хэш кода и зашифрованная карточка (её открывает сам код).
 // Любой другой текст тоже работает: ?for=Acme&role=gd → обращение к «Acme».
-// role: proto | gd | roblox | ai | qa | edu. games — id из arcade/data.js; td — категории разборов.
+// role: u | proto | gd | roblox | ai | qa | edu (u — универсальное резюме, QR с бумажного CV). games — id из arcade/data.js; td — категории разборов.
 export const ROLES = {
+  u: {
+    ru: 'Универсальное резюме', en: 'Universal CV',
+    cv: { ru: 'cv/Atrokhov_Arseniy_CV_Universal_RU.pdf', en: 'cv/Arseni_Atrokhov_AI_Game_Prototyper_EN.pdf' },
+    games: ['digit-dash', 'twelve-second-heist', 'block-express', 'sticky-blob', 'nox', 'deep-contract'],
+    focus: 'build',
+  },
   proto: {
     ru: 'ИИ-прототипист игр', en: 'AI game prototyper',
     cv: { ru: 'cv/Atrokhov_Arseniy_HTML5_AI_Game_Developer_RU.pdf', en: 'cv/Arseni_Atrokhov_AI_Game_Prototyper_EN.pdf' },

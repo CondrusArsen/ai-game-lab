@@ -10,7 +10,7 @@ This repository is my portfolio site, built as a small operating system: unlock 
 <a href="https://condrusarsen.github.io/ai-game-lab/"><img src="brand/tour.gif" alt="A tour of the site: lock screen, chat guide, games, the build-a-game pipeline, teardowns, about" width="100%"></a>
 
 - **80+ browser games and prototypes with AI agents, 40+ solo** — every game is labelled «solo» or «with a teammate».
-- **3 Roblox games:** one published, a new core in progress, one co-built.
+- **4 Roblox games:** two published, two in progress with a partner.
 - **400+ game teardowns (≈150 Roblox)** on my own AI pipelines; the public sample is below.
 - **6.5 years teaching programming, ≈14,000 student sessions;** maths degree.
 - **4 months on contract at a game studio** (July–October 2026).
