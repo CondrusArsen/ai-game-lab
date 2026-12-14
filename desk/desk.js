@@ -453,7 +453,7 @@ function reply(i) {
 // ---------- Резюме: редакции ----------
 const EXP = {
   ru: ['Свои игры с ИИ-агентами — с октября 2026: Roblox и веб', 'Игровая студия, контракт — июль–октябрь 2026', 'Преподаватель программирования (самозанятый) — 12.2019–07.2026, ≈14 000 человеко-занятий', 'Учитель математики, школа — 2020–2022', 'ГГУ им. Скорины, математика — 2017–2021'],
-  en: ['My own games with AI agents — since Oct 2026: Roblox and web', 'Game studio, contract — Jul–Oct 2026', 'Coding instructor (self-employed) — Dec 2019–Jul 2026, ≈14,000 student sessions', 'Maths teacher, secondary school — 2020–2022', 'Gomel State University, Mathematics — 2017–2021'],
+  en: ['My own games with AI agents — since Oct 2026: Roblox and web', 'Game studio, contract — Jul–Oct 2026', 'Coding teacher for kids (self-employed) — Dec 2019–Jul 2026, ≈14,000 student sessions', 'Maths teacher, secondary school — 2020–2022', 'Gomel State University, Mathematics — 2017–2021'],
 };
 const EXP_U = {
   ru: ['Электромонтёр — 2016–2018: производство (≈50–60 станков) и выездные бригады', 'Лицей: электромонтёр 4 разряда, слесарь КИПиА 3 разряда · права категории B'],
