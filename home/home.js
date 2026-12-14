@@ -21,7 +21,7 @@ const T = {
     s3h: 'Agents build', s3: 'Claude Code and Codex write the code; I lead them step by step and read the diffs.',
     s4h: 'Check', s4: 'I play every build on phone and PC, run automated tests and use a second model for cross-review.',
     s5h: 'Ship & measure', s5: 'I publish, read the numbers and decide what to change — like Knife: D1 2.4% → new core.',
-    honest: 'Honest note on code: AI agents write most of it. I set the task and read and check the result; my hand-written Luau is junior level, and I read and edit JS/TS with AI.',
+    honest: 'Honest note on code: on bigger projects AI agents write most of it — I set the task, read and check the result. I script Luau myself (I taught it for 6.5 years) and read and edit JS/TS with AI.',
     gamesH: 'Browser games: two shelves', gamesSub: 'Every game is labelled honestly. They play right in the browser, many on phones.',
     solo: 'Made solo', team: 'With a teammate', allGames: 'Full catalogue: games, Roblox, teardowns →', market: '3D market (just for fun) ↗',
     expH: 'Experience', j1d: '10.2026 — now', j1t: 'Independent game projects', j1: 'Roblox and web games with AI agents: Dice & Dash, my own prototypes and teardown tools.',
@@ -63,7 +63,7 @@ const ROLES = [
 const CV = {
   V1: ['AI Game Prototyper (EN)', 'Arseni_Atrokhov_AI_Game_Prototyper_EN'],
   V2: ['Разработчик игр и прототипов с ИИ', 'Atrokhov_Arseniy_HTML5_AI_Game_Developer_RU'],
-  V3: ['Геймдизайнер (Junior+)', 'Atrokhov_Arseniy_Game_Designer_RU'],
+  V3: ['Геймдизайнер', 'Atrokhov_Arseniy_Game_Designer_RU'],
   V4: ['Roblox-разработчик', 'Atrokhov_Arseniy_Roblox_Developer_RU'],
   V5: ['AI-разработчик / вайбкодер', 'Atrokhov_Arseniy_AI_Developer_RU'],
   V6: ['Тестировщик игр и ИИ-сервисов', 'Atrokhov_Arseniy_QA_RU'],
